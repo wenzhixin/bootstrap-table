@@ -1787,9 +1787,9 @@
     magic-string "^0.30.3"
 
 "@rollup/plugin-multi-entry@^7.1.0":
-  version "7.1.0"
-  resolved "https://registry.yarnpkg.com/@rollup/plugin-multi-entry/-/plugin-multi-entry-7.1.0.tgz#2de3625cea5b81eb235024f7e3a65a304162f7f1"
-  integrity sha512-dLp8gf+Kb/JvGQOreC6pg2gCFWPNmKaZFUzBRN1KgiOjHMN7ZfVM11dJS0BjmcIpeA6KPbWq2tFB9OwTb2N5Cw==
+  version "7.2.0"
+  resolved "https://registry.yarnpkg.com/@rollup/plugin-multi-entry/-/plugin-multi-entry-7.2.0.tgz#6c7acd4f81bd8e70ef8000e9a4d90f735f017fed"
+  integrity sha512-HPCSFytyUyTYLyTC0cRREIbyEYzxLPXI15dCOWmwcLyAhzDDQB+n8/3Wo0ZIQHfaT+cCBxjfqf21aoNQd04PFA==
   dependencies:
     "@rollup/plugin-virtual" "^3.0.0"
     tinyglobby "^0.2.14"
