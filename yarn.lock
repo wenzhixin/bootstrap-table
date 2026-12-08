@@ -2360,9 +2360,9 @@
   integrity sha512-lrW200hZdbfRtztbygyaq/6jP6AKE8qQN2KvPcJ+x7wiD038YtnYtZ82IMNJ69GJibV7bwL3y9FgK+5w/pYt6g==
 
 "@vitejs/plugin-vue@^6.0.7":
-  version "6.1.0"
-  resolved "https://registry.yarnpkg.com/@vitejs/plugin-vue/-/plugin-vue-6.1.0.tgz#4b0a60ab09c997c159f2a8e9b400371db495237b"
-  integrity sha512-iRZJ4RVEnrQBIxfpJFFu5cJut0VN0ukptYXY7Vyl61z6F1p/r5Sfj2NxaJ3Y8eCPy3qurm2At9g4NN7kK++2fw==
+  version "6.1.1"
+  resolved "https://registry.yarnpkg.com/@vitejs/plugin-vue/-/plugin-vue-6.1.1.tgz#b7595d863dace79dd10d02d7b008e882213945f7"
+  integrity sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==
   dependencies:
     "@rolldown/pluginutils" "^1.1.1"
 
