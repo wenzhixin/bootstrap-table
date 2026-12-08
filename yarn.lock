@@ -1834,9 +1834,9 @@
     resolve "^1.22.1"
 
 "@rollup/plugin-terser@^1.0.0":
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/@rollup/plugin-terser/-/plugin-terser-1.0.2.tgz#3686f1685669819874956b4bdb965cf21d9eb2d5"
-  integrity sha512-+UihHnuLnQDQ/9wog7ym+7oawCXkjTIo0WwkK7s//0mkktTN0VhYk6fGVxH+NtGzW064w5RCGgreMDxRVhHCzw==
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@rollup/plugin-terser/-/plugin-terser-1.1.0.tgz#1dcbb3c3b2eae8a0ef679d49778ff63432ead6de"
+  integrity sha512-b6C6M5XyeKyMe+gmoquyRmrKEmaBfgHO1A/Z5NHDV060ECJEfmi4XV/7UuPm2UcT9IHmB65l0Hmi7ZZYSPRAtA==
   dependencies:
     serialize-javascript "^7.0.3"
     smob "^1.0.0"
