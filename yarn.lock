@@ -876,10 +876,10 @@
     hashery "^1.5.1"
     keyv "^5.6.0"
 
-"@cspell/cspell-bundled-dicts@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-bundled-dicts/-/cspell-bundled-dicts-10.6.0.tgz#307a66c35c511b41fe15c3756e60a3a141d15049"
-  integrity sha512-UTXEbjBjrT42xaLOzDEsy5yC2lPg/76vKXr1c2jKAlFPZm4ypHb/vLtAe7o7FRA12Uf9E/CruCFi24+Nl5BF0A==
+"@cspell/cspell-bundled-dicts@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-bundled-dicts/-/cspell-bundled-dicts-10.7.0.tgz#8a86655875ee6d2a14d3560c3dde3f7622399ee3"
+  integrity sha512-pPFGNo2Ok03ZZcesNU+hC3aoz8h4bYq0gSMpbMRkrhfxsc+bV3fs1ZEferZ0pJyE3xWroSfn1AyUDT6NBpR08g==
   dependencies:
     "@cspell/dict-ada" "^4.1.1"
     "@cspell/dict-al" "^1.1.1"
@@ -922,7 +922,7 @@
     "@cspell/dict-markdown" "^2.0.18"
     "@cspell/dict-monkeyc" "^1.1.2"
     "@cspell/dict-node" "^5.0.9"
-    "@cspell/dict-npm" "^5.2.58"
+    "@cspell/dict-npm" "^5.2.59"
     "@cspell/dict-php" "^4.1.3"
     "@cspell/dict-powershell" "^5.0.17"
     "@cspell/dict-public-licenses" "^2.0.17"
@@ -941,46 +941,46 @@
     "@cspell/dict-vue" "^3.0.5"
     "@cspell/dict-zig" "^1.0.0"
 
-"@cspell/cspell-json-reporter@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-json-reporter/-/cspell-json-reporter-10.6.0.tgz#115f0343b2750c9e6cdcd7b35d02a63b76db7596"
-  integrity sha512-C+AeJVvKw9eHjgSCIpNeZqFwhfWjAFsh/Pii7aUE0D5D5Z3Wsp3PVVpE+FuVqXifolovvUD9/WAdnF9pXpTVhw==
+"@cspell/cspell-json-reporter@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-json-reporter/-/cspell-json-reporter-10.7.0.tgz#e3bdf4a2d93fdbdb2fcb9e14eb7d1fec87fa0772"
+  integrity sha512-37NaaMRDKgRK8C9AQkeULW7grKeOJaaminPfp76JNRygqqHtGXu6AWC2BismIkesBS3MudjSIT+/DTl8M3Bg5w==
   dependencies:
-    "@cspell/cspell-types" "10.6.0"
+    "@cspell/cspell-types" "10.7.0"
 
-"@cspell/cspell-performance-monitor@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-performance-monitor/-/cspell-performance-monitor-10.6.0.tgz#2b88487c9f58c9588072a46261f17547002da287"
-  integrity sha512-szw9iMx/C1/T7bLFjFL9NsEat/B6aeVe6xHte61S5sgAU2KWLr4TjaFLYsM3S0zLZCekbWGEoNPcpVU+hiPtRA==
+"@cspell/cspell-performance-monitor@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-performance-monitor/-/cspell-performance-monitor-10.7.0.tgz#f31efe1ae687c1ea2e3f5e054e355157870a1a60"
+  integrity sha512-RsBX2qzvLGK9LVQsQ/JVRkKmEMO74QyAgKblfjZJk1fxqRdQZfxvdlJOlhRF9Wfpp0zAsA0VMQAVUd38UBxJyw==
 
-"@cspell/cspell-pipe@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-pipe/-/cspell-pipe-10.6.0.tgz#3e18279a30c48d5e28474f0258b3270be35066fd"
-  integrity sha512-CmmL+y383uFUf1B+uy5Tn5x7tJz0+jHeMaR4FfggYNhtxRnxF8QQ66OCtfQvzQTszOVPhaxutMwJqJ3QBg8R8w==
+"@cspell/cspell-pipe@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-pipe/-/cspell-pipe-10.7.0.tgz#08653e3b3b61412745490d4cfddd7246689e8c48"
+  integrity sha512-FaG2kfiBMgDWaxHAcFDJ5X9l/vlDSEMnvTHRc2MTO6I1P5YD+BijcXpeVEb1824IeyoqWHkmnec9Kv46F6xvkQ==
 
-"@cspell/cspell-resolver@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-resolver/-/cspell-resolver-10.6.0.tgz#9a678a131e0295a5b74cd8ece76154571af28570"
-  integrity sha512-bxepi38Ru0crpEGD7vikKgaffe6fAweV6JhQ2wmwYjWCPQr+otgbs4O/1uCkGiR/M1Zf9xjNT2u0KanQKnYlJw==
+"@cspell/cspell-resolver@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-resolver/-/cspell-resolver-10.7.0.tgz#037c46434a13531d27345d0b1b0e99c92af135e7"
+  integrity sha512-vbTcWScsoFOwTZS9hFc3ri2AtV5/zwlQ3PEOqYfkMnhNL10Yr1KSIlKjlAp4ADPKQNxkWqnyiyvFS8Gam+AFBQ==
   dependencies:
     global-directory "^5.0.0"
 
-"@cspell/cspell-service-bus@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-service-bus/-/cspell-service-bus-10.6.0.tgz#54daa5f1c9418c4efe460aff1d6c2c1a5d4effab"
-  integrity sha512-zGC8JoHP4Y5j62BfnAAjxdOt+noC1qLa+bV07mCG36C+fLTCqW3fAXtwlcB0cnPW09FUGmESemIEYtMzOZqkjw==
+"@cspell/cspell-service-bus@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-service-bus/-/cspell-service-bus-10.7.0.tgz#ca155baed86a834457c0ff67c615e2883705d876"
+  integrity sha512-kmRYpOTjqDi83ne6v7SQBUhFYgKNYikS06hyWikBTo5uaGLo8VRKbFjy1g97SfNpuXVZYhC1mDQKkpheEeVtNA==
 
-"@cspell/cspell-types@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-types/-/cspell-types-10.6.0.tgz#fc2ef5158355007ce073a11aef980328d2e747f0"
-  integrity sha512-QVEVG+PIN9I+vT7XlNGxYGMXcqUahxE6w3gFMI0OPxzh5uOa9OGHKO9B60P55H86YZwg4BeloaU+JSnNd/npew==
+"@cspell/cspell-types@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-types/-/cspell-types-10.7.0.tgz#f455599b0f17345d5651a40fdcb6f3d876135fa6"
+  integrity sha512-XT6NhG8wr3vT9XB2j3qZ6Ki5jUY+zGyVY/3iFUREzjVdxpkyA755N3G8sYa5EOtfzq3SCEIotA2buGgNYzaKhQ==
 
-"@cspell/cspell-worker@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/cspell-worker/-/cspell-worker-10.6.0.tgz#8633b1470d3315307382a9d8489d2e67d69d93b2"
-  integrity sha512-fDonUd4Vmoqdadht4qwivJu5lAjanJH8oATjiCJVDvjxD7wUAhP5/y+PmBH+IqHOUyRrjFZWx2IabIAMlh2OoA==
+"@cspell/cspell-worker@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/cspell-worker/-/cspell-worker-10.7.0.tgz#28bd2971283cee52ac5763f11bc08d0c4a8c4f8f"
+  integrity sha512-cEuwn8r4NbEtkmC9uJlvXWn0sXw2dereWYdybD8z3sHt9npVvR/07tnwgZWBY/tnL1TN892tPqObd2FLdBe7OQ==
   dependencies:
-    cspell-lib "10.6.0"
+    cspell-lib "10.7.0"
 
 "@cspell/dict-ada@^4.1.1":
   version "4.1.1"
@@ -1189,7 +1189,7 @@
   resolved "https://registry.yarnpkg.com/@cspell/dict-node/-/dict-node-5.0.9.tgz#ca894e62b85deaf2f55e9d9c86fdbb260ba923eb"
   integrity sha512-hO+ga+uYZ/WA4OtiMEyKt5rDUlUyu3nXMf8KVEeqq2msYvAPdldKBGH7lGONg6R/rPhv53Rb+0Y1SLdoK1+7wQ==
 
-"@cspell/dict-npm@^5.2.58":
+"@cspell/dict-npm@^5.2.59":
   version "5.2.59"
   resolved "https://registry.yarnpkg.com/@cspell/dict-npm/-/dict-npm-5.2.59.tgz#4e948834ff711c1117d9eafa6fff154090f0d996"
   integrity sha512-TLh621VXkMAz8Ol24Eo/D+TaPD1R03kQhoAOBhbqaqFDmKRTf0akkSw9Jok07tc1ANUsiIXCdXJoREDwwfbbSQ==
@@ -1281,30 +1281,30 @@
   resolved "https://registry.yarnpkg.com/@cspell/dict-zig/-/dict-zig-1.0.0.tgz#f75fef19f2fdad6f5bc4d02b95b8bec824e82ab9"
   integrity sha512-XibBIxBlVosU06+M6uHWkFeT0/pW5WajDRYdXG2CgHnq85b0TI/Ks0FuBJykmsgi2CAD3Qtx8UHFEtl/DSFnAQ==
 
-"@cspell/dynamic-import@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/dynamic-import/-/dynamic-import-10.6.0.tgz#28cc7af1cbd19f15c76067a891c107a2bb5b1354"
-  integrity sha512-Q9xQ/BhLQGuXJEC0SwAZRPYsYClZ14JBv9Jrhoch6yBF9kQVzZrFUHXizSDxnF0ah0FeAqLExLSr09hr24ZDsA==
+"@cspell/dynamic-import@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/dynamic-import/-/dynamic-import-10.7.0.tgz#879b4d4d0a8b5c74c6af68b5827d8bf7db0630b2"
+  integrity sha512-tRY6GLff3/k0lOCScLnkhzsXuv4FZJLL+8/1See9prblO/+60AAzQEipCceNRqZkopafD7O0up8yYBbDaYtwvQ==
   dependencies:
-    "@cspell/url" "10.6.0"
+    "@cspell/url" "10.7.0"
     import-meta-resolve "^4.2.0"
 
-"@cspell/filetypes@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/filetypes/-/filetypes-10.6.0.tgz#2354941e94c0865f2c9244052a0be899ce0475e7"
-  integrity sha512-y/NGuZGJ9k0zBliawKrGmJn42FLRi1U/r2WI4mjU1FeD2Kl5JDK7gxgovr1uQjXpFONazHaTps9f4w0ISQDuZw==
+"@cspell/filetypes@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/filetypes/-/filetypes-10.7.0.tgz#d3c60413c18168fd065af05ee9b6db7e76cd2b4f"
+  integrity sha512-PFmwgsUEd2y7sCKYj0VyexVdVn0nziW9fs95ViOad4Hl9pjWG5YdIbZoR6R2Hdgtta9dKMIyINWRCGLHC1JaJQ==
   dependencies:
     "@streetsidesoftware/auto-resolve-map" "^1.0.0"
 
-"@cspell/rpc@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/rpc/-/rpc-10.6.0.tgz#87895bff1bb0861a7c7884fdaeaf4fa44d93d03e"
-  integrity sha512-oKIAX3gRtoLJDSaUhSSC2lq4PAyW8X76Xd3WTEp+vsbRoK6ETYrapg3pzpkA5JF1QCsZHiD1ga4w1JucvbzACA==
+"@cspell/rpc@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/rpc/-/rpc-10.7.0.tgz#ad74fecc9887527fe78628f823d6f399499de7fb"
+  integrity sha512-rBXKUoHuyBV4dUV8AdWvbAsz9je2/mYMfO5eY5RunyWiVXh20Y6KMtiOThJLqlsaMftXNr+ejY9YaBRcw7yBag==
 
-"@cspell/url@10.6.0":
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/@cspell/url/-/url-10.6.0.tgz#7e6bbdd4f37dbcd802155b29161a2af75af1d5b5"
-  integrity sha512-s2aqttFVOR6aVU/P05lsq7zHNyXMYjR3Lz1//sxgCwyKYosZ57zkDhwlTfTSrNAWVkhxhrGDCUE5HGQz6IIgHA==
+"@cspell/url@10.7.0":
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/@cspell/url/-/url-10.7.0.tgz#6dae39756a22538a91092c763f78d3350aae1b58"
+  integrity sha512-TkeLcaSUnmphauoeGNi1LfsMq+cq4OEfDWiQ2fRfq7PBMYKLks01qiTsl/cgi9M3nAuGc018Lu8b8OXrOEwsAA==
 
 "@csstools/css-calc@^3.3.0":
   version "3.3.0"
@@ -3120,82 +3120,82 @@ crypt@0.0.2:
   resolved "https://registry.yarnpkg.com/crypt/-/crypt-0.0.2.tgz#88d7ff7ec0dfb86f713dc87bbb42d044d3e6c41b"
   integrity sha1-iNf/fsDfuG9xPch7u0LQRNPmxBs=
 
-cspell-config-lib@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-config-lib/-/cspell-config-lib-10.6.0.tgz#7a16fbb909e79d26c15461540aa0c10d3b38f1c4"
-  integrity sha512-/6IVSIq7A6AtS9mpZhStLump/5GKbaifBJBVJ7kprfAwLbCfWREoT7kwZRFJaOZSSJCO6Mvuk+UysDCRDtRssg==
+cspell-config-lib@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-config-lib/-/cspell-config-lib-10.7.0.tgz#44b5114ef3664c717193e602c65ce85d07d67e6b"
+  integrity sha512-ug16l4PQix5Ux/qJNfivgvW/m6nQ80Yx8gbqJjjJ1A82kqYDQcLd3xno8iaLoOcQ5mILcmIcStZkVCptdT1yUA==
   dependencies:
-    "@cspell/cspell-types" "10.6.0"
+    "@cspell/cspell-types" "10.7.0"
     comment-json "^5.0.0"
     smol-toml "^1.9.1"
     yaml "^2.9.1"
 
-cspell-dictionary@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-dictionary/-/cspell-dictionary-10.6.0.tgz#c372343ab18f6163969ce504608c57431a52d36a"
-  integrity sha512-erzwwga88qKb5K8m7KPuWWO3YRo4/lCm2yzSLO7/Ce8nMOtNVCz1akAlPI8jD+34Q0LKw+cjOPcVwfeuRfHC1w==
+cspell-dictionary@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-dictionary/-/cspell-dictionary-10.7.0.tgz#a292ad105c82e1af0319e7c95852f57fd24d92a1"
+  integrity sha512-/4RZkPwSsuwRyA/fSQDEq8jR1jf1FJiGuUOmlJo9clNhIAoWWe73c6osZzQqwtzJoRtF+tfNPrPiCm6tyD3M9Q==
   dependencies:
-    "@cspell/cspell-performance-monitor" "10.6.0"
-    "@cspell/cspell-pipe" "10.6.0"
-    "@cspell/cspell-types" "10.6.0"
+    "@cspell/cspell-performance-monitor" "10.7.0"
+    "@cspell/cspell-pipe" "10.7.0"
+    "@cspell/cspell-types" "10.7.0"
     "@streetsidesoftware/auto-resolve-map" "^1.0.0"
-    cspell-trie-lib "10.6.0"
-    fast-equals "^6.4.1"
+    cspell-trie-lib "10.7.0"
+    fast-equals "^6.4.2"
 
-cspell-gitignore@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-gitignore/-/cspell-gitignore-10.6.0.tgz#bc5cff3c46869c6b21928e64815975cf1bd5c585"
-  integrity sha512-46wHLwFONB6fatOrGHoDzMICpwfVBZT0pUov9DiyWTbaJ7vc+9urjKfDd8M+5sIRPLOpECruvAj9F6WiRgWH8g==
+cspell-gitignore@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-gitignore/-/cspell-gitignore-10.7.0.tgz#afda58a2fef9ba7330329fe853202fb2450d26c8"
+  integrity sha512-J8BPtXesJH9rgdHbSVidmUi/D8QpXDGrX78dEJv504wuFWwYexu7tPaNKP2q2lhe0YNcN+3pkATLcIgbMQdLAw==
   dependencies:
-    "@cspell/url" "10.6.0"
-    cspell-glob "10.6.0"
-    cspell-io "10.6.0"
+    "@cspell/url" "10.7.0"
+    cspell-glob "10.7.0"
+    cspell-io "10.7.0"
 
-cspell-glob@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-glob/-/cspell-glob-10.6.0.tgz#6c98fb42d0c51ef9dd302fe993faf6bcb24f6282"
-  integrity sha512-Ktn7gviyf2oYmYqqaX+E4srHtu1J71J3aClFv/7AMGbNci9B1x8ZXx+R+7pebnKuj7yMdFy9unfs4460s8+Hhg==
+cspell-glob@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-glob/-/cspell-glob-10.7.0.tgz#df751292619949573133cc61aa56ef44c2c66ffe"
+  integrity sha512-+W2GJsWbblPLSnZaniokdviwdFsfs9hTYexUTVXjMQF9PjeWum8r+sCmYxP4kpOfO3dM8aeAZfKFIm1ErJOeMw==
   dependencies:
-    "@cspell/url" "10.6.0"
+    "@cspell/url" "10.7.0"
     picomatch "^4.0.7"
 
-cspell-grammar@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-grammar/-/cspell-grammar-10.6.0.tgz#379f7894d58c642cac074cef0de58a8a5bcdbbea"
-  integrity sha512-Nojtr+tvEVYwJZIu7AMQlikzsuSLZxmPLW/rfnpIFe/r6ZKue/5KFfIAItipE6kCWfqTnEFSeeX1v1W+X2/SSg==
+cspell-grammar@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-grammar/-/cspell-grammar-10.7.0.tgz#1255e915866373762bf3c02503ae3d202e834a45"
+  integrity sha512-oVH6BQe5NQz8cqClXer0TTPWrs4EAhQipT+35rcSkx0rOkKqBXPox/x4z0wg+/kKtuOzQJN8CBLJIQtFBI4YKQ==
   dependencies:
-    "@cspell/cspell-pipe" "10.6.0"
-    "@cspell/cspell-types" "10.6.0"
+    "@cspell/cspell-pipe" "10.7.0"
+    "@cspell/cspell-types" "10.7.0"
 
-cspell-io@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-io/-/cspell-io-10.6.0.tgz#24d350fc6ce44b6a78f9e0f92812cb18dc9916d5"
-  integrity sha512-pNLId+fnslvTnVgqlrkbf9N5blKUkclilCzIH/jTW0+6XAQBjWk+LPYZrCP2f66XtICtnkz/4HMM9SnzWryRbA==
+cspell-io@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-io/-/cspell-io-10.7.0.tgz#244bee1f12b6dbd24b8292b221259b1ffecafb52"
+  integrity sha512-V1n0iarOlbh74lCB/IUaXoUd3PtPFE2USngZqRn3T+DT6fPXfZzDTaO+kXoTBfyM2bcrLeIsm0i2+jYgPeV4MA==
   dependencies:
-    "@cspell/cspell-service-bus" "10.6.0"
-    "@cspell/url" "10.6.0"
+    "@cspell/cspell-service-bus" "10.7.0"
+    "@cspell/url" "10.7.0"
 
-cspell-lib@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-lib/-/cspell-lib-10.6.0.tgz#8bef33ddaf2e67f108d613d5b888a594093996af"
-  integrity sha512-6meCLhMFfxYNG3/DnsjDEcX7e/f7bQ2PlE0xz/afb7wosNrjWaHEjtbXH6iHlB8dxCv3ArAMgL5pNP73fNEc6A==
+cspell-lib@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-lib/-/cspell-lib-10.7.0.tgz#7dcf11c55b5428706e8e3f7ab9b8edf2142d875d"
+  integrity sha512-vSlOY5WQL+FtvZURR1RHbMKA13q1xfzylv7AObe4eX2zArZXPv5R+KxJ7dFNkQEX9onFkm7sExJ+FJ8LDyLY/w==
   dependencies:
-    "@cspell/cspell-bundled-dicts" "10.6.0"
-    "@cspell/cspell-performance-monitor" "10.6.0"
-    "@cspell/cspell-pipe" "10.6.0"
-    "@cspell/cspell-resolver" "10.6.0"
-    "@cspell/cspell-types" "10.6.0"
-    "@cspell/dynamic-import" "10.6.0"
-    "@cspell/filetypes" "10.6.0"
-    "@cspell/rpc" "10.6.0"
-    "@cspell/url" "10.6.0"
+    "@cspell/cspell-bundled-dicts" "10.7.0"
+    "@cspell/cspell-performance-monitor" "10.7.0"
+    "@cspell/cspell-pipe" "10.7.0"
+    "@cspell/cspell-resolver" "10.7.0"
+    "@cspell/cspell-types" "10.7.0"
+    "@cspell/dynamic-import" "10.7.0"
+    "@cspell/filetypes" "10.7.0"
+    "@cspell/rpc" "10.7.0"
+    "@cspell/url" "10.7.0"
     "@streetsidesoftware/auto-resolve-map" "^1.0.0"
-    cspell-config-lib "10.6.0"
-    cspell-dictionary "10.6.0"
-    cspell-glob "10.6.0"
-    cspell-grammar "10.6.0"
-    cspell-io "10.6.0"
-    cspell-trie-lib "10.6.0"
+    cspell-config-lib "10.7.0"
+    cspell-dictionary "10.7.0"
+    cspell-glob "10.7.0"
+    cspell-grammar "10.7.0"
+    cspell-io "10.7.0"
+    cspell-trie-lib "10.7.0"
     env-paths "^4.0.0"
     gensequence "^8.0.8"
     import-fresh "^4.0.1"
@@ -3204,34 +3204,34 @@ cspell-lib@10.6.0:
     vscode-uri "^3.2.0"
     xdg-basedir "^5.1.0"
 
-cspell-trie-lib@10.6.0:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell-trie-lib/-/cspell-trie-lib-10.6.0.tgz#10b71ed2b7aa1c6e1f5200848ef013bae7a7fe10"
-  integrity sha512-wLUqpTl1HPqDmsjn1MrGNcA6+iBMxmZF9DJt8M90eH181fvxs6geb96JFy3nzWVrOWMOnFaYQtK2aNKGbmqsDw==
+cspell-trie-lib@10.7.0:
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell-trie-lib/-/cspell-trie-lib-10.7.0.tgz#2ff536d7b70909d26a5b9bb2def322b396310a29"
+  integrity sha512-I974rjJSZSPAjudNysEQFnD+/xrNwYOMXaQKKYi2PFuQVoFLO51luNZV+WX5x8i/FyoWEoL30BsH0SVVCKBjRA==
 
 cspell@^10.0.1:
-  version "10.6.0"
-  resolved "https://registry.yarnpkg.com/cspell/-/cspell-10.6.0.tgz#f10daf55b879d87c2c625a2764477801b675b867"
-  integrity sha512-MGxaUTMYZmldg41nao2D4ToSBUi1aDPROmxN7vQlB7msHp5s2zlM9klYIazlygY+OwkX/adYLY1VOFsPQPMlbA==
+  version "10.7.0"
+  resolved "https://registry.yarnpkg.com/cspell/-/cspell-10.7.0.tgz#9761dbb108c2944479690d0a0f5cb604a5880a10"
+  integrity sha512-FsWEEjv/96sm/s+B7rNyfpn75JR7Aj/T1NHmItKWh6+Tsw9WqWHfAAAT7wU3i7EoBFQnXU/3oQScdgen4maufg==
   dependencies:
-    "@cspell/cspell-json-reporter" "10.6.0"
-    "@cspell/cspell-performance-monitor" "10.6.0"
-    "@cspell/cspell-pipe" "10.6.0"
-    "@cspell/cspell-types" "10.6.0"
-    "@cspell/cspell-worker" "10.6.0"
-    "@cspell/dynamic-import" "10.6.0"
-    "@cspell/url" "10.6.0"
+    "@cspell/cspell-json-reporter" "10.7.0"
+    "@cspell/cspell-performance-monitor" "10.7.0"
+    "@cspell/cspell-pipe" "10.7.0"
+    "@cspell/cspell-types" "10.7.0"
+    "@cspell/cspell-worker" "10.7.0"
+    "@cspell/dynamic-import" "10.7.0"
+    "@cspell/url" "10.7.0"
     "@streetsidesoftware/unindent" "^1.0.1"
     ansi-regex "^6.6.0"
     chalk "^6.0.1"
     chalk-template "^1.1.3"
     commander "^15.1.0"
-    cspell-config-lib "10.6.0"
-    cspell-dictionary "10.6.0"
-    cspell-gitignore "10.6.0"
-    cspell-glob "10.6.0"
-    cspell-io "10.6.0"
-    cspell-lib "10.6.0"
+    cspell-config-lib "10.7.0"
+    cspell-dictionary "10.7.0"
+    cspell-gitignore "10.7.0"
+    cspell-glob "10.7.0"
+    cspell-io "10.7.0"
+    cspell-lib "10.7.0"
     flatted "^3.4.4"
     semver "^7.8.6"
     tinyglobby "^0.2.17"
@@ -3704,10 +3704,10 @@ fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3:
   resolved "https://registry.yarnpkg.com/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz#3a7d56b559d6cbc3eb512325244e619a65c6c525"
   integrity sha1-On1WtVnWy8PrUSMlJE5hmmXGxSU=
 
-fast-equals@^6.4.1:
-  version "6.4.2"
-  resolved "https://registry.yarnpkg.com/fast-equals/-/fast-equals-6.4.2.tgz#cd13c61e6e2410edce66f0fe4b23582cb111140a"
-  integrity sha512-1Eo9b9HM+6kuGB6iebz/LJbg6UfUnN2hvig8WVo9E9mj94hFUsEjBD1NKU2CVmgefRh/MwYDbI5drXM0bv89bw==
+fast-equals@^6.4.2:
+  version "6.4.3"
+  resolved "https://registry.yarnpkg.com/fast-equals/-/fast-equals-6.4.3.tgz#6239306feec3e252d316a85e2701890b66dde906"
+  integrity sha512-dn8YBkGiKgFpSyBywebzp7gOG/gTOTTxuFVTyaTM8QtDwUimT/vB5CIOhXYO7abvEXQ5yUAInd79VT7XFNcpcw==
 
 fast-glob@^3.0.3, fast-glob@^3.3.2, fast-glob@^3.3.3:
   version "3.3.3"
