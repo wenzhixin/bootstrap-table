@@ -3923,11 +3923,11 @@ glob@^14.0.3:
     path-scurry "^3.0.0"
 
 glob@^15.0.0:
-  version "15.0.2"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.2.tgz#99dcf7dafef5ac7c4bd92d46f5f62e7e75032de3"
-  integrity sha512-/1BMdVXr0J+N1dQKcx8Nj7gHaJxXNAGwlqzrXigELQiILxcVpA40s7UhFB42DBafzHnqOZTPJ955/Gf308xKjA==
+  version "15.0.3"
+  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.3.tgz#caf92986b203a5bfe3fc8b71c5534308946ed86f"
+  integrity sha512-jS0UFLp3y/7+mmgtCmiEx/MVMXZFkDZrXXBOKwRD12dDrFCH6LAu0m1Px+irJN2ZMkS6GDpl+SWNNbujFicajg==
   dependencies:
-    minimatch "^11.0.10"
+    minimatch "^11.0.12"
     path-scurry "^4.1.0"
 
 glob@^6.0.4:
@@ -4744,7 +4744,7 @@ mimic-function@^5.0.0:
   resolved "https://registry.yarnpkg.com/mimic-function/-/mimic-function-5.0.1.tgz#acbe2b3349f99b9deaca7fb70e48b83e94e67076"
   integrity sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==
 
-minimatch@*, minimatch@^11.0.1, minimatch@^11.0.10, minimatch@^11.0.5, "minimatch@^9.0.3 || ^10.1.2 || ^11.0.8":
+minimatch@*, minimatch@^11.0.1, minimatch@^11.0.12, minimatch@^11.0.5, "minimatch@^9.0.3 || ^10.1.2 || ^11.0.8":
   version "11.0.12"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz#39457022d518aa122861b4506288d7b26ea63eaa"
   integrity sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==
