@@ -1723,9 +1723,9 @@
     workerpool "^9.0.0"
 
 "@rollup/plugin-commonjs@^29.0.3":
-  version "29.1.0"
-  resolved "https://registry.yarnpkg.com/@rollup/plugin-commonjs/-/plugin-commonjs-29.1.0.tgz#32e5ff3fb9f7f4e53c0c3961ccb84bfc0d8c5d1b"
-  integrity sha512-JgYUVs1MX2AtgeaksP4y0wWhc6mVjbGLWElxwycF2uspybSU2Souhsk8FprnhiAdLONVDq6qn9g9vJu6T9g+dw==
+  version "29.1.1"
+  resolved "https://registry.yarnpkg.com/@rollup/plugin-commonjs/-/plugin-commonjs-29.1.1.tgz#bbb85e943110e65f367fe5dfc392d6fb9199f9d4"
+  integrity sha512-zOyn4U4D2oSZWZPb270yO1JIReLaPm7xeNMpYYnZc+agLWr9ENDz+zfnj3z9BeG2P/eKE2ydUTsEuGpzw3k77Q==
   dependencies:
     "@rollup/pluginutils" "^5.6.0"
     commondir "^1.0.1"
@@ -1733,7 +1733,7 @@
     fdir "^6.2.0"
     is-reference "1.2.1"
     magic-string "^0.30.3"
-    picomatch "^4.0.2"
+    picomatch "^4.0.4"
 
 "@rollup/plugin-inject@^5.0.5":
   version "5.0.5"
