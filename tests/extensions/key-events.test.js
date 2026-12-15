@@ -93,4 +93,27 @@ describe('key-events extension', () => {
 
     expect(onRefresh).toHaveBeenCalledTimes(1)
   })
+
+  it('removes the handler of a destroyed table', async () => {
+    const $ = await loadKeyEvents()
+    const $table = createTable($, 'ke-destroy', vi.fn())
+
+    expect($._data(document, 'events').keydown).toHaveLength(1)
+    $table.bootstrapTable('destroy')
+
+    expect($._data(document, 'events')?.keydown).toBeUndefined()
+  })
+
+  it('keeps the page handlers when a table without keyEvents is destroyed', async () => {
+    const $ = await loadKeyEvents()
+    const pageHandler = vi.fn()
+
+    $(document).on('keydown', pageHandler)
+    const $table = createTable($, 'ke-destroy-off', vi.fn(), { keyEvents: false })
+
+    $table.bootstrapTable('destroy')
+    $(document).trigger($.Event('keydown', { keyCode: 65 }))
+
+    expect(pageHandler).toHaveBeenCalledTimes(1)
+  })
 })

@@ -76,4 +76,14 @@ $.BootstrapTable = class extends $.BootstrapTable {
       }
     })
   }
+
+  destroy (...args) {
+    // off(undefined) would remove every handler on document,
+    // so only a table that bound its own handler removes it
+    if (this._keyEventsName) {
+      $(document).off(this._keyEventsName)
+    }
+
+    super.destroy(...args)
+  }
 }
