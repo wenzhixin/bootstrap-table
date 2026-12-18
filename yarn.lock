@@ -1715,9 +1715,9 @@
     workerpool "^9.0.0"
 
 "@rollup/plugin-commonjs@^29.0.3":
-  version "29.1.1"
-  resolved "https://registry.yarnpkg.com/@rollup/plugin-commonjs/-/plugin-commonjs-29.1.1.tgz#bbb85e943110e65f367fe5dfc392d6fb9199f9d4"
-  integrity sha512-zOyn4U4D2oSZWZPb270yO1JIReLaPm7xeNMpYYnZc+agLWr9ENDz+zfnj3z9BeG2P/eKE2ydUTsEuGpzw3k77Q==
+  version "29.1.2"
+  resolved "https://registry.yarnpkg.com/@rollup/plugin-commonjs/-/plugin-commonjs-29.1.2.tgz#04f834565e47a85e4723ef35c63ad7227101b48b"
+  integrity sha512-O2DAV5xoOIL2hufphHYOF0rvp08TE3EJ0sxSlBBU1Phmz1t6i6yMVkGEKrH3Yni/6Yu7T/qBkcmD0MWhVb2Kbg==
   dependencies:
     "@rollup/pluginutils" "^5.6.0"
     commondir "^1.0.1"
