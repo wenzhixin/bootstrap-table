@@ -618,3 +618,32 @@ describe('filter-control select options', () => {
     }
   })
 })
+
+describe('filter-control empty array and object values', () => {
+  it.each([
+    ['array', []],
+    ['object', {}]
+  ])('does not match a record whose value is an empty %s', async (_, empty) => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const data = [{ tags: ['red', 'blue'] }, { tags: empty }, { tags: ['green'] }]
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [{ field: 'tags', title: 'Tags', filterControl: 'input' }],
+        data
+      })
+
+      $table.closest('.bootstrap-table').find('thead input').val('red').trigger('keyup', { keyCode: 13 })
+
+      await vi.waitFor(() => {
+        expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      })
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+})

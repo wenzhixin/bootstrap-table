@@ -263,6 +263,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
                 } else if (Utils.isDomNode(value)) {
                   tmpItemIsExpected = that.isValueExpected(filterValue, $(value).text(), thisColumn, key)
                 } else if (typeof value === 'object' && Array.isArray(value)) {
+                  tmpItemIsExpected = false
                   value.forEach(objectValue => {
                     if (tmpItemIsExpected) {
                       return
@@ -271,6 +272,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
                     tmpItemIsExpected = that.isValueExpected(filterValue, objectValue, thisColumn, key)
                   })
                 } else if (typeof value === 'object' && !Array.isArray(value)) {
+                  tmpItemIsExpected = false
                   Object.values(value).forEach(objectValue => {
                     if (tmpItemIsExpected) {
                       return
