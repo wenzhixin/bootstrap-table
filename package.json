@@ -55,7 +55,7 @@
     "rimraf": "^6.1.3",
     "rollup": "^4.62.2",
     "rollup-plugin-copy": "^3.5.0",
-    "sass": "^1.101.0",
+    "sass": "^2.1.0",
     "shelljs": "^0.10.0",
     "stylelint": "^17.14.0",
     "stylelint-config-standard-scss": "^17.0.0",
