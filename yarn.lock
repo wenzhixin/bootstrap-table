@@ -1714,10 +1714,10 @@
   resolved "https://registry.yarnpkg.com/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.1.tgz#26d484a4db4313b68b6ace8b11768faefb6b8aef"
   integrity sha512-I2xXFSIQL7tWyHfSSlDvzPH/wi9dF4vUNtMjKwQHQxCenDcRKeOjPNquunqPk6hbHDMkMp5nsz3laQ6WXU0Kig==
 
-"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.1.1":
-  version "1.1.1"
-  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
-  integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
+"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.1.2":
+  version "1.1.2"
+  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz#938f93995261db0ba95104e81a6e3524b6eb5697"
+  integrity sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==
 
 "@rollup/plugin-babel@^7.1.0":
   version "7.2.1"
@@ -2292,11 +2292,11 @@
   integrity sha512-DpLMlAqlrk4zBVK3DiDjwKD0oq7pZNy+8BiIBRuByqb6dm5jsdoLMhIiyh/xR7+WejaW/1Ui+XgbgMNa4+zWJg==
 
 "@vitejs/plugin-vue@^6.0.7":
-  version "6.1.1"
-  resolved "https://registry.yarnpkg.com/@vitejs/plugin-vue/-/plugin-vue-6.1.1.tgz#b7595d863dace79dd10d02d7b008e882213945f7"
-  integrity sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==
+  version "6.1.2"
+  resolved "https://registry.yarnpkg.com/@vitejs/plugin-vue/-/plugin-vue-6.1.2.tgz#c235fb3bcc570422bf6df988f9db9733e0df9fe0"
+  integrity sha512-y8jggAgWIHNKA9/L15iEosqYrxIev4pj2akrYMfJ2VSLpLjRSJOakEj36g/QF1pxwN+I68B1PfayJ6kPREBdAA==
   dependencies:
-    "@rolldown/pluginutils" "^1.1.1"
+    "@rolldown/pluginutils" "^1.1.2"
 
 "@vitest/mocker@5.1.2":
   version "5.1.2"
