@@ -3467,9 +3467,9 @@ escape-string-regexp@^4.0.0:
     stable-hash-x "^0.2.0"
 
 eslint-plugin-import-x@^4.17.1:
-  version "4.20.2"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-import-x/-/eslint-plugin-import-x-4.20.2.tgz#9c2d55307397927508628021691c1118c33ab8d1"
-  integrity sha512-l0GUt3ZsTJTl+/hyjLDgvqTUbdGhVg2TYfjUvqXEIItxQAh7bF4/2359Y14XLGnV+Hno47VwWXEZ/QSbvj9+VA==
+  version "4.20.3"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-import-x/-/eslint-plugin-import-x-4.20.3.tgz#8974d77baa4e5844db3887ddf6e31e4c09768399"
+  integrity sha512-dxbjBU0dCHzJSFn6x5kaABeJNwuSACgu6P6kVLZSRPuIufHukNKFrxTJQjShvWMEWp3sYoeIkUV0KjzeOuwePg==
   dependencies:
     cjs-module-lexer "^2.2.1"
     comment-parser "^1.4.1"
