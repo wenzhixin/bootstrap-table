@@ -130,7 +130,8 @@ $.BootstrapTable = class extends $.BootstrapTable {
   }
 
   initSearch () {
-    this.ignoreInitSort = true
+    // Fix #6320: only skip the sort when the rows can be reordered
+    this.ignoreInitSort = this.options.reorderableRows
     super.initSearch()
   }
 
