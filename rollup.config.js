@@ -19,6 +19,18 @@ function removeCoreJsAtSymbol () {
   }
 }
 
+// Rollup 5 no longer matches virtual modules in the `id` filters of plugin hooks,
+// so @rollup/plugin-babel cannot provide its bundled helpers module anymore.
+// The hooks also check the id themselves, so it is safe to remove the filters.
+function babelWithHelpers (options) {
+  const plugin = babel(options)
+
+  delete plugin.resolveId.filter
+  delete plugin.load.filter
+
+  return plugin
+}
+
 const files = globSync('src/**/*.js', {
   ignore: [
     'src/constants/**',
@@ -43,7 +55,7 @@ const plugins = [
   }),
   nodeResolve(),
   commonjs(),
-  babel({
+  babelWithHelpers({
     babelHelpers: 'bundled',
     exclude: 'node_modules/**'
   }),
