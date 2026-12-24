@@ -67,16 +67,16 @@ export default {
         }) : [...this.options.data]
       }
 
-      const visibleFields = this.getVisibleFields()
+      const visibleFieldIndexes = this.getVisibleFieldIndexes()
 
       this.data = searchText ? this.data.filter((item, i) => {
         for (let j = 0; j < this.header.fields.length; j++) {
-          if (!this.header.searchables[j] || this.options.visibleSearch && visibleFields.indexOf(this.header.fields[j]) === -1) {
+          if (!this.header.searchables[j] || this.options.visibleSearch && !visibleFieldIndexes.includes(j)) {
             continue
           }
 
           const key = Utils.isNumeric(this.header.fields[j]) ? parseInt(this.header.fields[j], 10) : this.header.fields[j]
-          const column = this.columns[this.fieldsColumnsIndex[key]]
+          const column = this.columns[j]
           let value = Utils.getItemField(item, key, false)
 
           if (this.options.searchAccentNeutralise) {
