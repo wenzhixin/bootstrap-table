@@ -5264,7 +5264,7 @@ rimraf@^6.1.3:
     glob "^15.0.9"
     package-json-from-dist "^1.0.1"
 
-rolldown@~1.5.0:
+rolldown@~1.5.1:
   version "1.5.1"
   resolved "https://registry.yarnpkg.com/rolldown/-/rolldown-1.5.1.tgz#265a5010299be1185520d2d9d81fe7a6599b8727"
   integrity sha512-KWyt0TfYKmhdnGQk1+fXT2KWrH6bwdBL3hbUk4or2hA5NO3pVaKSY4905CwzntZi1pXIp9tcKNazviqlm0JAwQ==
@@ -5991,14 +5991,14 @@ verror@1.10.0:
     extsprintf "^1.2.0"
 
 vite@^8.1.4:
-  version "8.4.4"
-  resolved "https://registry.yarnpkg.com/vite/-/vite-8.4.4.tgz#564234216fb68763569f0bc1eec964194d7bc96b"
-  integrity sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==
+  version "8.4.5"
+  resolved "https://registry.yarnpkg.com/vite/-/vite-8.4.5.tgz#679c8e32c2fa173c78759c513c50839aa8f21f89"
+  integrity sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==
   dependencies:
     lightningcss "^1.33.0"
     picomatch "^4.0.7"
     postcss "^8.5.35"
-    rolldown "~1.5.0"
+    rolldown "~1.5.1"
     tinyglobby "^0.2.17"
   optionalDependencies:
     fsevents "~2.3.3"
