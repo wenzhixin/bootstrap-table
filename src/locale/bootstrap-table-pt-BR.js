@@ -152,7 +152,7 @@ $.fn.bootstrapTable.locales['pt-BR'] = $.fn.bootstrapTable.locales['br'] = {
     const plural = totalRows > 1 ? 's' : ''
 
     if (totalNotFiltered !== undefined && totalNotFiltered > 0 && totalNotFiltered > totalRows) {
-      return `Exibindo ${pageFrom} até ${pageTo} de ${totalRows} linha${plural} (filtrado de um total de ${totalNotFiltered} linha${plural})`
+      return `Exibindo ${pageFrom} até ${pageTo} de ${totalRows} linha${plural} (filtrado de um total de ${totalNotFiltered} linha${totalNotFiltered > 1 ? 's' : ''})`
     }
 
     return `Exibindo ${pageFrom} até ${pageTo} de ${totalRows} linha${plural}`
@@ -178,15 +178,15 @@ $.fn.bootstrapTable.locales['pt-BR'] = $.fn.bootstrapTable.locales['br'] = {
   },
 
   formatToggleCustomViewOff () {
-    return 'Hide custom view'
+    return 'Ocultar visualização personalizada'
   },
 
   formatToggleCustomViewOn () {
-    return 'Show custom view'
+    return 'Mostrar visualização personalizada'
   },
 
   formatToggleOff () {
-    return 'Hide card view'
+    return 'Ocultar visualização de cartão'
   },
 
   formatToggleOn () {
