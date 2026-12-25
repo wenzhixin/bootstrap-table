@@ -133,7 +133,24 @@ $.fn.bootstrapTable.locales['az-Latn-AZ'] = $.fn.bootstrapTable.locales['az'] = 
   },
 
   formatSRPaginationPageText (page) {
-    return `${page}-ci səhifəyə`
+    // the ordinal suffix follows the last spoken word: 3-cü, 6-cı, 9-cu
+    const unitSuffixes = ['', 'ci', 'ci', 'cü', 'cü', 'ci', 'cı', 'ci', 'ci', 'cu']
+    const tenSuffixes = ['', 'cu', 'ci', 'cu', 'cı', 'ci', 'cı', 'ci', 'ci', 'cı']
+    let suffix
+
+    if (page % 10) {
+      suffix = unitSuffixes[page % 10]
+    } else if (page % 100) {
+      suffix = tenSuffixes[page % 100 / 10]
+    } else if (page % 1000) {
+      suffix = 'cü' // yüz
+    } else if (page % 1000000) {
+      suffix = 'ci' // min
+    } else {
+      suffix = 'cu' // milyon
+    }
+
+    return `${page}-${suffix} səhifəyə`
   },
 
   formatSRPaginationPreText () {
