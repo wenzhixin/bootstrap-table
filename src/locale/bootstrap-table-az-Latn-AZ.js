@@ -146,8 +146,10 @@ $.fn.bootstrapTable.locales['az-Latn-AZ'] = $.fn.bootstrapTable.locales['az'] = 
       suffix = 'cü' // yüz
     } else if (page % 1000000) {
       suffix = 'ci' // min
+    } else if (page % 1e9 === 0 && page % 1e12 !== 0) {
+      suffix = 'cı' // milyard
     } else {
-      suffix = 'cu' // milyon
+      suffix = 'cu' // milyon, trilyon, kvadrilyon
     }
 
     return `${page}-${suffix} səhifəyə`
