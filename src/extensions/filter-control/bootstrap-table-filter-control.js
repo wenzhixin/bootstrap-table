@@ -192,6 +192,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
       return
     }
 
+    this._initialized = false
     UtilsFilterControl.createControls(this, UtilsFilterControl.getControlContainer(this))
     this._initialized = true
   }

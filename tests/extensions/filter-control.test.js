@@ -647,3 +647,40 @@ describe('filter-control empty array and object values', () => {
     }
   })
 })
+
+describe('filter-control with height', () => {
+  it('keeps the filter controls in the fixed header after the header is rebuilt', async () => {
+    const { $ } = await loadFilterControlPrototype()
+
+    document.body.innerHTML = '<table id="fc-height"></table>'
+    const $table = $('#fc-height')
+
+    try {
+      $table.bootstrapTable({
+        height: 300,
+        filterControl: true,
+        columns: [
+          { field: 'a', title: 'A', filterControl: 'input' },
+          { field: 'b', title: 'B', filterControl: 'input' }
+        ],
+        data: [{ a: 'x', b: 'y' }]
+      })
+
+      const bootstrapTable = $table.data('bootstrap.table')
+      const $fixedHeader = () => $table.closest('.bootstrap-table').find('.fixed-table-header')
+
+      await vi.waitFor(() => {
+        expect($fixedHeader().find('.filter-control').length).toBe(2)
+      })
+
+      bootstrapTable.initHeader()
+      bootstrapTable.resetView()
+
+      await new Promise(resolve => setTimeout(resolve, 50))
+      expect($fixedHeader().find('.filter-control').length).toBe(2)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+})
