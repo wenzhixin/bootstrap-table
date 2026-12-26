@@ -228,18 +228,17 @@ export default {
     }
   },
 
+  // Columns can share a field, so check each column by its index
+  getVisibleFieldIndexes () {
+    return this.header.fields.map((_, i) => i).filter(i => {
+      const column = this.columns[i]
+
+      return column && column.visible && (!this.options.cardView || column.cardVisible)
+    })
+  },
+
   getVisibleFields () {
-    const visibleFields = []
-
-    for (const field of this.header.fields) {
-      const column = this.columns[this.fieldsColumnsIndex[field]]
-
-      if (!column || !column.visible || this.options.cardView && !column.cardVisible) {
-        continue
-      }
-      visibleFields.push(field)
-    }
-    return visibleFields
+    return this.getVisibleFieldIndexes().map(i => this.header.fields[i])
   },
 
   resetHeader () {
