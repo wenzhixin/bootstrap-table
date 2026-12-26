@@ -673,11 +673,17 @@ describe('filter-control with height', () => {
         expect($fixedHeader().find('.filter-control').length).toBe(2)
       })
 
+      $fixedHeader().find('input').first().val('x').trigger('keyup')
+      await vi.waitFor(() => {
+        expect(bootstrapTable.filterColumnsPartial).toEqual({ a: 'x' })
+      })
+
       bootstrapTable.initHeader()
       bootstrapTable.resetView()
 
       await new Promise(resolve => setTimeout(resolve, 50))
       expect($fixedHeader().find('.filter-control').length).toBe(2)
+      expect($fixedHeader().find('input').first().val()).toBe('x')
     } finally {
       $table.bootstrapTable('destroy')
       $table.remove()
