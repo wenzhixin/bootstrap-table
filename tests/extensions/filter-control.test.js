@@ -20,6 +20,48 @@ async function loadFilterControlPrototype () {
   }
 }
 
+describe('pending column filters on server reload (#7111)', () => {
+  it('keeps the field of each pending search when the first response replaces the controls', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const requests = []
+    const onColumnSearch = vi.fn()
+    const $table = $('<table></table>').appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        sidePagination: 'server',
+        filterControl: true,
+        searchTimeOut: 100,
+        columns: ['name', 'city'].map(field => ({ field, title: field, filterControl: 'input' })),
+        onColumnSearch,
+        ajax (request) {
+          requests.push(JSON.parse(request.data.filter || '{}'))
+          request.success({ total: 0, rows: [] })
+        }
+      })
+      vi.advanceTimersByTime(100)
+
+      const $inputs = $table.find('thead input')
+
+      $inputs.eq(0).val('Ann').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      $inputs.eq(1).val('LA').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      expect(requests.at(-1)).toEqual({ name: 'Ann' })
+      expect($inputs[1].isConnected).toBe(false)
+
+      vi.advanceTimersByTime(50)
+      expect(requests.at(-1)).toEqual({ name: 'Ann', city: 'LA' })
+      expect(onColumnSearch).toHaveBeenLastCalledWith('city', 'LA', $table.data('bootstrap.table'))
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+})
+
 describe('filter-control issue #8246', () => {
   describe('runtime regression guards', () => {
     it('triggerSearch() only attaches isInitial event data when requested', async () => {
