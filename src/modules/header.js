@@ -2,7 +2,7 @@ import Utils from '../utils/index.js'
 
 export default {
   initHeader () {
-    const visibleColumns = {}
+    const visibleColumns = []
     const headerHtml = []
 
     this.header = {
@@ -92,8 +92,10 @@ export default {
           if (this.options.cardView && !column.cardVisible) {
             return
           }
+        }
 
-          visibleColumns[column.field] = column
+        if (typeof column.field !== 'undefined') {
+          visibleColumns.push(column)
         }
 
         if (Object.keys(column._data || {}).length > 0) {
@@ -162,7 +164,7 @@ export default {
 
     this.$header.html(headerHtml.join(''))
     this.$header.find('th[data-field]').each((i, el) => {
-      $(el).data(visibleColumns[$(el).data('field')])
+      $(el).data(visibleColumns[i])
     })
     this.$container.off('click', '.th-inner').on('click', '.th-inner', e => {
       const $this = $(e.currentTarget)
@@ -301,8 +303,10 @@ export default {
     }
 
     // fix bug: $.data() is not working as expected after $.append()
+    const $headerThs = this.$header_.find('th[data-field]')
+
     this.$header.find('th[data-field]').each((i, el) => {
-      this.$header_.find(Utils.sprintf('th[data-field="%s"]', $(el).data('field'))).data($(el).data())
+      $headerThs.eq(i).data($(el).data())
     })
 
     const visibleFields = this.getVisibleFields()
@@ -511,15 +515,23 @@ export default {
       return
     }
 
-    this.columns[this.fieldsColumnsIndex[params.field]].title = params.title
+    let hasVisible = false
 
-    if (this.columns[this.fieldsColumnsIndex[params.field]].visible) {
+    for (const column of this.columns) {
+      if (column && column.field === params.field) {
+        column.title = params.title
+        if (column.visible) {
+          hasVisible = true
+        }
+      }
+    }
+
+    if (hasVisible) {
       this.$header.find('th[data-field]').each((i, el) => {
         if ($(el).data('field') === params.field) {
           $($(el).find('.th-inner')[0]).html(
             this.options.escape && this.options.escapeTitle ? Utils.escapeHTML(params.title) : params.title
           )
-          return false
         }
       })
 

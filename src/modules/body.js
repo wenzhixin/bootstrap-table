@@ -698,10 +698,10 @@ export default {
     const changedIndices = []
 
     for (const field of fields) {
-      const index = this.fieldsColumnsIndex[field]
-
-      if (this._toggleColumnVisibility(index, checked)) {
-        changedIndices.push(index)
+      for (let i = 0; i < this.columns.length; i++) {
+        if (this.columns[i] && String(this.columns[i].field) === String(field) && this._toggleColumnVisibility(i, checked)) {
+          changedIndices.push(i)
+        }
       }
     }
 

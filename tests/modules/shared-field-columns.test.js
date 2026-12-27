@@ -101,4 +101,98 @@ describe('columns sharing a field (#5689)', () => {
     $table.bootstrapTable('resetSearch', '1')
     expect($table.bootstrapTable('getData').length).toBe(0)
   }))
+
+  it('hides and shows all columns sharing a field', () => withTable({
+    showColumns: true,
+    columns: [
+      { field: 'status', title: 'S1' },
+      { field: 'status', title: 'S2' },
+      { field: 'name', title: 'Name' }
+    ]
+  }, $table => {
+    $table.bootstrapTable('hideColumn', 'status')
+    expect($table.bootstrapTable('getVisibleColumns').map(c => c.title)).toEqual(['Name'])
+    expect($table.bootstrapTable('getHiddenColumns').map(c => c.title)).toEqual(['S1', 'S2'])
+    expect($table.closest('.bootstrap-table').find('.keep-open input[value="0"]').prop('checked')).toBe(false)
+    expect($table.closest('.bootstrap-table').find('.keep-open input[value="1"]').prop('checked')).toBe(false)
+
+    $table.bootstrapTable('showColumn', 'status')
+    expect($table.bootstrapTable('getVisibleColumns').map(c => c.title)).toEqual(['S1', 'S2', 'Name'])
+    expect($table.closest('.bootstrap-table').find('.keep-open input[value="0"]').prop('checked')).toBe(true)
+    expect($table.closest('.bootstrap-table').find('.keep-open input[value="1"]').prop('checked')).toBe(true)
+  }))
+
+  it('toggles numeric-looking field names from the toolbar column picker', () => withTable({
+    showColumns: true,
+    data: [{ 2024: 'a', name: 'b' }],
+    columns: [
+      { field: '2024', title: 'Year 1' },
+      { field: '2024', title: 'Year 2' },
+      { field: 'name', title: 'Name' }
+    ]
+  }, $table => {
+    const $checkbox = $table.closest('.bootstrap-table').find('.keep-open input[value="0"]')
+
+    $checkbox.trigger('click')
+    expect($table.bootstrapTable('getVisibleColumns').map(c => c.title)).toEqual(['Name'])
+    expect($table.bootstrapTable('getHiddenColumns').map(c => c.title)).toEqual(['Year 1', 'Year 2'])
+
+    $checkbox.trigger('click')
+    expect($table.bootstrapTable('getVisibleColumns').map(c => c.title)).toEqual(['Year 1', 'Year 2', 'Name'])
+  }))
+
+  it('updates title for all columns sharing a field', () => withTable({
+    columns: [
+      { field: 'status', title: 'S1' },
+      { field: 'status', title: 'S2', visible: false },
+      { field: 'name', title: 'Name' }
+    ]
+  }, $table => {
+    $table.bootstrapTable('updateColumnTitle', { field: 'status', title: 'Updated' })
+    expect($table.find('thead th[data-field="status"] .th-inner').text()).toBe('Updated')
+    expect($table.data('bootstrap.table').columns[0].title).toBe('Updated')
+    expect($table.data('bootstrap.table').columns[1].title).toBe('Updated')
+
+    expect(() => {
+      $table.bootstrapTable('updateColumnTitle', { field: 'missing', title: 'X' })
+    }).not.toThrow()
+  }))
+
+  it('updates all visible headers when multiple columns share a field', () => withTable({
+    columns: [
+      { field: 'status', title: 'S1' },
+      { field: 'status', title: 'S2' }
+    ]
+  }, $table => {
+    $table.bootstrapTable('updateColumnTitle', { field: 'status', title: 'Both' })
+    const texts = $table.find('thead th[data-field="status"] .th-inner').map((_, el) => el.textContent).get()
+
+    expect(texts).toEqual(['Both', 'Both'])
+  }))
+
+  it('uses the clicked column metadata when sorting shared-field columns', () => withTable({
+    sortable: true,
+    columns: [
+      { field: 'status', title: 'S1', sortable: true, order: 'desc' },
+      { field: 'status', title: 'S2', sortable: true, order: 'asc' }
+    ]
+  }, $table => {
+    $table.find('thead th[data-field="status"] .th-inner').eq(0).trigger('click')
+    expect($table.bootstrapTable('getOptions').sortOrder).toBe('desc')
+    expect($table.bootstrapTable('getData').map(r => r.status)).toEqual([1, 0])
+  }))
+
+  it('keeps each header element bound to its own column data', () => withTable({
+    columns: [
+      { field: 'status', title: 'S1', sortable: true },
+      { field: 'status', title: 'S2', sortable: false }
+    ]
+  }, $table => {
+    const $ths = $table.find('thead th[data-field="status"]')
+
+    expect($ths.eq(0).data('fieldIndex')).toBe(0)
+    expect($ths.eq(0).data('sortable')).toBe(true)
+    expect($ths.eq(1).data('fieldIndex')).toBe(1)
+    expect($ths.eq(1).data('sortable')).toBe(false)
+  }))
 })
