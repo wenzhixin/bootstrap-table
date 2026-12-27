@@ -6,7 +6,7 @@
 
 $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   formatAddLevel () {
-    return 'Add Level'
+    return 'Thêm cấp'
   },
 
   formatAdvancedCloseButton () {
@@ -26,7 +26,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatCancel () {
-    return 'Cancel'
+    return 'Hủy'
   },
 
   formatClearSearch () {
@@ -34,7 +34,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatColumn () {
-    return 'Column'
+    return 'Cột'
   },
 
   formatColumns () {
@@ -42,7 +42,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatColumnsToggleAll () {
-    return 'Hiện tất cả'
+    return 'Ẩn/Hiện tất cả'
   },
 
   formatCopyRows () {
@@ -50,7 +50,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatDeleteLevel () {
-    return 'Delete Level'
+    return 'Xóa cấp'
   },
 
   formatDetailPagination (totalRows) {
@@ -58,11 +58,11 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatDuplicateAlertDescription () {
-    return 'Please remove or change any duplicate column.'
+    return 'Vui lòng xóa hoặc thay đổi các cột bị trùng.'
   },
 
   formatDuplicateAlertTitle () {
-    return 'Duplicate(s) detected!'
+    return 'Phát hiện cột bị trùng!'
   },
 
   formatExport () {
@@ -94,7 +94,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatMultipleSort () {
-    return 'Multiple Sort'
+    return 'Sắp xếp nhiều cột'
   },
 
   formatNoMatches () {
@@ -102,7 +102,7 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
   },
 
   formatOrder () {
-    return 'Order'
+    return 'Thứ tự'
   },
 
   formatPaginationSwitch () {
@@ -147,37 +147,37 @@ $.fn.bootstrapTable.locales['vi-VN'] = $.fn.bootstrapTable.locales['vi'] = {
 
   formatShowingRows (pageFrom, pageTo, totalRows, totalNotFiltered) {
     if (totalNotFiltered !== undefined && totalNotFiltered > 0 && totalNotFiltered > totalRows) {
-      return `Hiển thị từ trang ${pageFrom} đến ${pageTo} của ${totalRows} bản ghi (được lọc từ tổng ${totalNotFiltered} hàng)`
+      return `Hiển thị từ ${pageFrom} đến ${pageTo} trong tổng số ${totalRows} bản ghi (được lọc từ tổng số ${totalNotFiltered} bản ghi)`
     }
 
-    return `Hiển thị từ trang ${pageFrom} đến ${pageTo} của ${totalRows} bản ghi`
+    return `Hiển thị từ ${pageFrom} đến ${pageTo} trong tổng số ${totalRows} bản ghi`
   },
 
   formatSort () {
-    return 'Sort'
+    return 'Sắp xếp'
   },
 
   formatSortBy () {
-    return 'Sort by'
+    return 'Sắp xếp theo'
   },
 
   formatSortOrders () {
     return {
-      asc: 'Ascending',
-      desc: 'Descending'
+      asc: 'Tăng dần',
+      desc: 'Giảm dần'
     }
   },
 
   formatThenBy () {
-    return 'Then by'
+    return 'Sau đó theo'
   },
 
   formatToggleCustomViewOff () {
-    return 'Hide custom view'
+    return 'Ẩn chế độ xem tùy chỉnh'
   },
 
   formatToggleCustomViewOn () {
-    return 'Show custom view'
+    return 'Hiện chế độ xem tùy chỉnh'
   },
 
   formatToggleOff () {
