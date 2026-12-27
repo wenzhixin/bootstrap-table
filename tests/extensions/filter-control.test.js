@@ -566,6 +566,52 @@ describe('filter-control select options', () => {
     }
   })
 
+  it.each([true, false])('applies a boolean data-filter-default of %s when loading rows', async filterDefault => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="active" data-filter-control="select" data-filter-default="${filterDefault}">Active</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({ filterControl: true })
+      $table.bootstrapTable('load', [{ active: true }, { active: false }])
+
+      expect($table.bootstrapTable('getData')).toEqual([{ active: filterDefault }])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
+  it.each([
+    ['2020-01-01', '2020-01-01'],
+    ['0', '']
+  ])('creates a datepicker with a data-filter-default of %s', async (filterDefault, value) => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="date" data-filter-control="datepicker" data-filter-default="${filterDefault}">Date</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    try {
+      $table.bootstrapTable({ filterControl: true })
+
+      expect($table.find('input[type=date]').val()).toBe(value)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+
   it.each([false, true])('filters a jQuery-formatted cell with searchFormatter=%s', async searchFormatter => {
     const { $ } = await loadFilterControlPrototype()
     const $table = $('<table>').appendTo(document.body)
