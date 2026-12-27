@@ -1,5 +1,6 @@
 /* eslint-disable no-use-before-define */
 const Utils = $.fn.bootstrapTable.utils
+const filterControlSelector = '[class*="bootstrap-table-filter-control-"]'
 const searchControls = 'select, input:not([type="checkbox"]):not([type="radio"])'
 const selectionInputTypes = ['password', 'search', 'tel', 'text', 'url']
 
@@ -30,7 +31,7 @@ export function isKeyAllowed (keyCode) {
 }
 
 export function getSearchControls (that) {
-  return getControlContainer(that).find(searchControls)
+  return getControlContainer(that).find(searchControls).filter(filterControlSelector)
 }
 
 export function hideUnusedSelectOptions (selectControl, uniqueValues) {
@@ -110,12 +111,12 @@ export function fixHeaderCSS ({ $tableHeader }) {
   $tableHeader.css('height', $tableHeader.find('table').outerHeight(true))
 }
 
-export function getElementClass ($element) {
-  return $element.attr('class')
-    .split(' ')
-    .filter(function (className) {
-      return className.startsWith('bootstrap-table-filter-control-')
-    })
+// A field name can contain spaces, so its generated CSS class may be split
+// into several tokens. Use the complete field on the control or its header.
+function getFieldControls (container, selector, field) {
+  return container.find(selector).filter(filterControlSelector).filter((_, element) =>
+    $(element).closest('[data-field]').attr('data-field') === String(field)
+  )
 }
 
 export function getCursorPosition (el) {
@@ -138,29 +139,16 @@ export function getCursorPosition (el) {
 }
 
 export function cacheValues (that) {
-  const searchControls = getSearchControls(that)
+  that._valuesFilterControl = getSearchControls(that).map((_, element) => {
+    const $field = $(element)
 
-  that._valuesFilterControl = []
-
-  searchControls.each(function () {
-    let $field = $(this)
-    const fieldClass = escapeID(getElementClass($field))
-
-    if (that.options.height && !that.options.filterControlContainer) {
-      $field = that.$tableContainer.find(`.fixed-table-header .${fieldClass}`)
-    } else if (that.options.filterControlContainer) {
-      $field = $(`${that.options.filterControlContainer} .${fieldClass}`)
-    } else {
-      $field = that.$el.find(`.${fieldClass}`)
-    }
-
-    that._valuesFilterControl.push({
+    return {
       field: $field.closest('[data-field]').data('field'),
       value: $field.val(),
-      position: getCursorPosition($field.get(0)),
+      position: getCursorPosition(element),
       hasFocus: $field.is(':focus')
-    })
-  })
+    }
+  }).get()
 }
 
 export function setCaretPosition (elem, caretPos) {
@@ -307,9 +295,14 @@ export function initFilterSelectControls (that) {
 
   $.each(that.header.fields, (j, field) => {
     const column = that.columns[that.fieldsColumnsIndex[field]]
-    const selectControl = getControlContainer(that).find(`select.bootstrap-table-filter-control-${escapeID(column.field)}`)
 
-    if (isColumnSearchableViaSelect(column) && isFilterDataNotGiven(column) && hasSelectControlElement(selectControl)) {
+    if (!isColumnSearchableViaSelect(column) || !isFilterDataNotGiven(column)) {
+      return
+    }
+
+    const selectControl = getFieldControls(getControlContainer(that), 'select', column.field)
+
+    if (hasSelectControlElement(selectControl)) {
       if (!selectControl[0].multiple && selectControl.get(selectControl.length - 1).options.length === 0) {
         // Added the default option, must use a non-breaking space(&nbsp;) to pass the W3C validator
         addOptionToSelectControl(selectControl, '', column.filterControlPlaceholder || ' ', column.filterDefault)
@@ -456,7 +449,7 @@ export function createControls (that, header) {
 
       if (filterDataType) {
         filterDataSource = column.filterData.substring(column.filterData.indexOf(':') + 1, column.filterData.length)
-        selectControl = header.find(`.bootstrap-table-filter-control-${escapeID(column.field)}`)
+        selectControl = getFieldControls(header, 'select', column.field)
 
         addOptionToSelectControl(selectControl, '', column.filterControlPlaceholder, column.filterDefault, true)
         filterDataType(that, filterDataSource, selectControl, that.options.filterOrderBy, column.filterDefault)
@@ -542,7 +535,7 @@ export function createControls (that, header) {
     if (header.find('.date-filter-control').length > 0) {
       $.each(that.columns, (i, { filterDefault, filterControl, field, filterDatepickerOptions }) => {
         if (filterControl !== undefined && filterControl.toLowerCase() === 'datepicker') {
-          const $datepicker = header.find(`.date-filter-control.bootstrap-table-filter-control-${escapeID(field)}`)
+          const $datepicker = getFieldControls(header, '.date-filter-control', field)
 
           if (filterDefault) {
             $datepicker.value(filterDefault)
