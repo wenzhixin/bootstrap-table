@@ -389,6 +389,12 @@ export function createControls (that, header) {
       return
     }
 
+    // jQuery parses numeric data-filter-default attributes as numbers, but
+    // both the control values and the search terms are strings.
+    if (typeof column.filterDefault === 'number') {
+      column.filterDefault = String(column.filterDefault)
+    }
+
     if (!column.filterControl && !that.options.filterControlContainer) {
       html.push('<div class="no-filter-control"></div>')
     } else if (that.options.filterControlContainer) {

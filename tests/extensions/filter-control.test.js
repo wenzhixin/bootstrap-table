@@ -543,6 +543,29 @@ describe('filter-control select options', () => {
     vi.unstubAllGlobals()
   })
 
+  it.each([0, 2])('applies a numeric data-filter-default of %i when loading rows', async filterDefault => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="code" data-filter-control="select" data-filter-default="${filterDefault}">Code</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({ filterControl: true })
+      $table.bootstrapTable('load', [{ code: 0 }, { code: 2 }, { code: 20 }])
+
+      expect($table.bootstrapTable('getData')).toEqual([{ code: filterDefault }])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
   it.each([false, true])('filters a jQuery-formatted cell with searchFormatter=%s', async searchFormatter => {
     const { $ } = await loadFilterControlPrototype()
     const $table = $('<table>').appendTo(document.body)
