@@ -341,6 +341,7 @@ export default {
 
   initBody (fixedScroll, updatedUid) {
     const data = this.getData()
+    const clientPagination = this.options.pagination && this.options.sidePagination !== 'server'
 
     this.trigger('pre-body', data)
 
@@ -350,7 +351,7 @@ export default {
     }
 
     // Fix #389 Bootstrap-table-flatJSON is not working
-    if (!this.options.pagination || this.options.sidePagination === 'server') {
+    if (!clientPagination) {
       this.pageFrom = 1
       this.pageTo = data.length
     }
@@ -360,9 +361,24 @@ export default {
     let hasTr = false
     const toExpand = []
 
-    this.autoMergeCells = Utils.checkAutoMergeCells(data.slice(this.pageFrom - 1, this.pageTo))
+    // Page bounds count visible rows, but row events and selection use the original indexes.
+    const rowIndexes = []
+    let visibleData = data
 
-    for (let i = this.pageFrom - 1; i < this.pageTo; i++) {
+    if (clientPagination && this.hiddenRows.length) {
+      visibleData = data.filter((row, index) => {
+        if (Utils.findIndex(this.hiddenRows, row) !== -1) {
+          return false
+        }
+        rowIndexes.push(index)
+        return true
+      })
+    }
+
+    this.autoMergeCells = Utils.checkAutoMergeCells(visibleData.slice(this.pageFrom - 1, this.pageTo))
+
+    for (let index = this.pageFrom - 1; index < this.pageTo; index++) {
+      const i = rowIndexes[index] ?? index
       const item = data[i]
       const tr = this.initRow(item, i, data, trFragments)
 
@@ -435,7 +451,7 @@ export default {
     this.updateSelected()
 
     if (this.options.sidePagination !== 'server') {
-      this.options.totalRows = data.length
+      this.options.totalRows = visibleData.length
     }
 
     this.trigger('post-body', data)
@@ -630,15 +646,15 @@ export default {
       this.hiddenRows.splice(index, 1)
     }
 
-    this.initBody(true)
     this.initPagination()
+    this.initBody(true)
   },
 
   getHiddenRows (show) {
     if (show) {
       this.initHiddenRows()
-      this.initBody(true)
       this.initPagination()
+      this.initBody(true)
       return
     }
     const data = this.getData()

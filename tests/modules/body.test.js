@@ -56,6 +56,53 @@ function createBodyMockContext (overrides = {}) {
 }
 
 describe('BodyModule', () => {
+  it('paginates visible rows and keeps their original indexes after hideRow (#6634)', async () => {
+    const { default: $ } = await import('jquery')
+
+    vi.stubGlobal('$', $)
+    vi.stubGlobal('jQuery', $)
+    await import('../../src/bootstrap-table.js')
+    await new Promise(resolve => $(resolve))
+
+    const $table = $('<table></table>').appendTo(document.body)
+    const ids = () => $table.find('tbody tr[data-index]').map((_, row) => row.textContent).get()
+    const onClickRow = vi.fn()
+
+    try {
+      $table.bootstrapTable({
+        columns: [{ field: 'id' }],
+        data: [1, 2, 3, 4].map(id => ({ id })),
+        pagination: true,
+        pageSize: 2,
+        maintainMetaData: true,
+        onClickRow
+      })
+
+      $table.bootstrapTable('hideRow', { index: 1 })
+      expect(ids()).toEqual(['1', '3'])
+      $table.find('tbody td').last().trigger('click')
+      expect(onClickRow.mock.calls[0][0].id).toBe(3)
+
+      $table.bootstrapTable('selectPage', 2)
+      expect(ids()).toEqual(['4'])
+      expect($table.bootstrapTable('getOptions').totalRows).toBe(3)
+
+      $table.bootstrapTable('hideRow', { index: 3 })
+      expect(ids()).toEqual(['1', '3'])
+      $table.bootstrapTable('showRow', { index: 1 })
+      expect(ids()).toEqual(['1', '2'])
+
+      $table.bootstrapTable('selectPage', 2)
+      expect(ids()).toEqual(['3'])
+      $table.bootstrapTable('getHiddenRows', true)
+      expect(ids()).toEqual(['3', '4'])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.unstubAllGlobals()
+    }
+  })
+
   describe('resetView hidden detection', () => {
     let ctx
 
