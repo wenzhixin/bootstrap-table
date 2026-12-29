@@ -1452,10 +1452,10 @@
   resolved "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz#c2b9d2e374ee62c586d3adbea87199b1d7a7a6ba"
   integrity sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==
 
-"@isaacs/nonrecursive-glob-match@^1.1.10":
-  version "1.1.10"
-  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.10.tgz#b3087b177b0e6530bdfc550cd26a56e1ed18d338"
-  integrity sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==
+"@isaacs/nonrecursive-glob-match@^1.1.13":
+  version "1.1.13"
+  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz#ad11b1bca9c5c8b7d7e452258bf4be15a8f50f43"
+  integrity sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==
 
 "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
   version "0.3.13"
@@ -3910,11 +3910,11 @@ glob-parent@^6.0.2:
     is-glob "^4.0.3"
 
 glob@^15.0.0, glob@^15.0.9:
-  version "15.0.10"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.10.tgz#b718f407fbd519cff99f6e674f68fe9c7b9eeb5a"
-  integrity sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==
+  version "15.0.13"
+  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.13.tgz#75c05b5e14a20b867ea1ecc1d1cdf2783b16d483"
+  integrity sha512-RlY3JrhnvGl2rcsVvTbJQOtSrXQkxk3eKvntJ/BuziKvF8nksmjHI1iTiNcFFdu+JdI+vRRDAAzmIVnQMAuzIw==
   dependencies:
-    minimatch "^11.0.22"
+    minimatch "^11.0.24"
     path-scurry "^4.1.5"
 
 glob@^6.0.4:
@@ -4726,12 +4726,12 @@ mimic-function@^5.0.0:
   resolved "https://registry.yarnpkg.com/mimic-function/-/mimic-function-5.0.1.tgz#acbe2b3349f99b9deaca7fb70e48b83e94e67076"
   integrity sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==
 
-minimatch@*, minimatch@^11.0.1, minimatch@^11.0.22, minimatch@^11.0.5, "minimatch@^9.0.9 || ^10.2.6 || ^11.0.12":
-  version "11.0.22"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.22.tgz#eef35019c2e2b3b780b7086ff562538de56e56d0"
-  integrity sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==
+minimatch@*, minimatch@^11.0.1, minimatch@^11.0.24, minimatch@^11.0.5, "minimatch@^9.0.9 || ^10.2.6 || ^11.0.12":
+  version "11.0.28"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.28.tgz#397c2aa5f717d6be0d8b19a5e2b774178ee67845"
+  integrity sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==
   dependencies:
-    "@isaacs/nonrecursive-glob-match" "^1.1.10"
+    "@isaacs/nonrecursive-glob-match" "^1.1.13"
     brace-expansion "^5.1.6"
 
 "minimatch@2 || 3", minimatch@^3.0.2, minimatch@^3.1.1:
