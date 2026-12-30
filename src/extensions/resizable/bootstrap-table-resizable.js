@@ -3,6 +3,8 @@
  * @version: v2.0.0
  */
 
+const resizeEvents = 'column-switch.bs.table.resizable page-change.bs.table.resizable'
+
 const isInit = that => that.$el.data('resizableColumns') !== undefined
 
 const initResizable = that => {
@@ -38,8 +40,8 @@ $.BootstrapTable = class extends $.BootstrapTable {
   initBody (...args) {
     super.initBody(...args)
 
-    this.$el.off('column-switch.bs.table page-change.bs.table')
-      .on('column-switch.bs.table page-change.bs.table', () => {
+    this.$el.off(resizeEvents)
+      .on(resizeEvents, () => {
         reInitResizable(this)
       })
 
