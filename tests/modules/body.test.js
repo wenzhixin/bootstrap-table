@@ -323,6 +323,12 @@ describe('BodyModule', () => {
       expect(renderCell('Müller', 'muller')).toBe('<mark>Müller</mark>')
     })
 
+    it('should highlight Arabic and Hebrew text with its marks', () => {
+      expect(renderCell('أحمد علي', 'احمد')).toBe('<mark>أحمد</mark> علي')
+      expect(renderCell('مُحَمَّد علي', 'محمد')).toBe('<mark>مُحَمَّد</mark> علي')
+      expect(renderCell('שָׁלוֹם עולם', 'שלום')).toBe('<mark>שָׁלוֹם</mark> עולם')
+    })
+
     it('should highlight the matched text after characters that fold to two letters', () => {
       expect(renderCell('Großer Weg', 'weg')).toBe('Großer <mark>Weg</mark>')
       expect(renderCell('Straße 12', '12')).toBe('Straße <mark>12</mark>')
