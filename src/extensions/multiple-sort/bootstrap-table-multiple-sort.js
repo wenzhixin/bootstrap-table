@@ -4,7 +4,6 @@
  * @update: ErwannNevou <https://github.com/ErwannNevou>
  */
 
-let isSingleSort = false
 const Utils = $.fn.bootstrapTable.utils
 
 Utils.assignIcons($.fn.bootstrapTable.icons, 'plus', {
@@ -453,19 +452,17 @@ const showSortModal = that => {
       }
     })
 
-    if (that.options.sortPriority === null || that.options.sortPriority.length === 0) {
-      if (that.options.sortName) {
-        that.options.sortPriority = [{
-          sortName: that.options.sortName,
-          sortOrder: that.options.sortOrder
-        }]
-      }
+    let { sortPriority } = o
+
+    // Only for the dialog: in the options it would outlive a change of sortName
+    if ((sortPriority === null || sortPriority.length === 0) && o.sortName) {
+      sortPriority = [{ sortName: o.sortName, sortOrder: o.sortOrder }]
     }
 
-    if (that.options.sortPriority !== null && that.options.sortPriority.length > 0) {
-      if ($rows.length < that.options.sortPriority.length && typeof that.options.sortPriority === 'object') {
-        for (let i = 0; i < that.options.sortPriority.length; i++) {
-          that.addLevel(i, that.options.sortPriority[i])
+    if (sortPriority !== null && sortPriority.length > 0) {
+      if ($rows.length < sortPriority.length && typeof sortPriority === 'object') {
+        for (let i = 0; i < sortPriority.length; i++) {
+          that.addLevel(i, sortPriority[i])
         }
       }
     } else {
@@ -539,6 +536,7 @@ Object.assign($.fn.bootstrapTable.defaults, $.fn.bootstrapTable.locales)
 
 const BootstrapTable = $.fn.bootstrapTable.Constructor
 const _initToolbar = BootstrapTable.prototype.initToolbar
+const _initSort = BootstrapTable.prototype.initSort
 const _destroy = BootstrapTable.prototype.destroy
 
 BootstrapTable.prototype.initToolbar = function (...args) {
@@ -568,7 +566,7 @@ BootstrapTable.prototype.initToolbar = function (...args) {
 
   _initToolbar.apply(this, Array.prototype.slice.apply(args))
 
-  if (that.options.sidePagination === 'server' && !isSingleSort && that.options.sortPriority !== null) {
+  if (that.options.sidePagination === 'server' && !this.isSingleSort && that.options.sortPriority !== null) {
     const t = that.options.queryParams
 
     that.options.queryParams = params => {
@@ -613,24 +611,25 @@ BootstrapTable.prototype.initToolbar = function (...args) {
       showSortModal(that)
     }
 
-    this.$el.on('sort.bs.table', () => {
-      isSingleSort = true
+    this.$el.on('sort.bs.table multiple-sort.bs.table', ({ type, target }) => {
+      // The events of a table in the detail view bubble up to this one
+      if (target === this.$el[0]) {
+        this.isSingleSort = type === 'sort'
+      }
     })
 
-    this.$el.on('multiple-sort.bs.table', () => {
-      isSingleSort = false
-    })
-
-    this.$el.on('load-success.bs.table', () => {
-      if (!isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object' && that.options.sidePagination !== 'server') {
+    this.$el.on('load-success.bs.table', ({ target }) => {
+      if (target === this.$el[0] && !this.isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object' && that.options.sidePagination !== 'server') {
         that.onMultipleSort()
       }
     })
 
-    this.$el.on('column-switch.bs.table', (field, checked) => {
+    this.$el.on('column-switch.bs.table', ({ target }, field) => {
+      if (target !== this.$el[0]) return
+
       if (that.options.sortPriority !== null && that.options.sortPriority.length > 0) {
         for (let i = 0; i < that.options.sortPriority.length; i++) {
-          if (that.options.sortPriority[i].sortName === checked) {
+          if (that.options.sortPriority[i].sortName === field) {
             that.options.sortPriority.splice(i, 1)
           }
         }
@@ -643,7 +642,7 @@ BootstrapTable.prototype.initToolbar = function (...args) {
     })
 
     this.$el.on('reset-view.bs.table', () => {
-      if (!isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object') {
+      if (!this.isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object') {
         that.assignSortableArrows()
       }
     })
@@ -662,20 +661,34 @@ BootstrapTable.prototype.destroy = function (...args) {
 BootstrapTable.prototype.multipleSort = function () {
   const that = this
 
-  if (!isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object' && that.options.sidePagination !== 'server') {
+  if (!this.isSingleSort && that.options.sortPriority !== null && typeof that.options.sortPriority === 'object' && that.options.sidePagination !== 'server') {
     that.onMultipleSort()
   }
 }
 
-BootstrapTable.prototype.onMultipleSort = function () {
+BootstrapTable.prototype.initSort = function (...args) {
+  _initSort.apply(this, args)
+
+  const { groupBy, showMultiSort, sidePagination, sortPriority } = this.options
+
+  // Keep the multiple sort when the data changes. group-by-v2 sorts the grouped rows
+  if (
+    showMultiSort &&
+    !groupBy &&
+    !this.isSingleSort &&
+    sidePagination !== 'server' &&
+    Array.isArray(sortPriority)
+  ) {
+    this.sortByPriority()
+  }
+}
+
+BootstrapTable.prototype.sortByPriority = function () {
   const that = this
 
   const cmp = (x, y) => x > y ? 1 : x < y ? -1 : 0
 
   const arrayCmp = (a, b) => {
-    const arr1 = []
-    const arr2 = []
-
     for (let i = 0; i < that.options.sortPriority.length; i++) {
       let fieldName = that.options.sortPriority[i].sortName
       const fieldIndex = that.header.fields.indexOf(fieldName)
@@ -692,15 +705,18 @@ BootstrapTable.prototype.onMultipleSort = function () {
       const value2 = $.fn.bootstrapTable.utils.calculateObjectValue(that.header, sorterName, [bb, aa, b, a])
 
       if (value1 !== undefined && value2 !== undefined) {
-        arr1.push(order * value1)
-        arr2.push(order * value2)
+        const result = cmp(`${order * value1}`, `${order * value2}`)
+
+        if (result !== 0) {
+          return result
+        }
         continue
       }
 
       if (aa === undefined || aa === null) aa = ''
       if (bb === undefined || bb === null) bb = ''
 
-      if ($.isNumeric(aa) && $.isNumeric(bb)) {
+      if (Utils.isNumeric(aa) && Utils.isNumeric(bb)) {
         aa = parseFloat(aa)
         bb = parseFloat(bb)
       } else {
@@ -713,16 +729,20 @@ BootstrapTable.prototype.onMultipleSort = function () {
         }
       }
 
-      arr1.push(order * cmp(aa, bb))
-      arr2.push(order * cmp(bb, aa))
+      if (aa !== bb) {
+        return order * cmp(aa, bb)
+      }
     }
 
-    return cmp(arr1, arr2)
+    return 0
   }
 
-  this.enableCustomSort = true
   this.data.sort((a, b) => arrayCmp(a, b))
+}
 
+BootstrapTable.prototype.onMultipleSort = function () {
+  this.enableCustomSort = true
+  this.sortByPriority()
   this.initBody()
   this.assignSortableArrows()
   this.trigger('multiple-sort')
@@ -803,7 +823,7 @@ BootstrapTable.prototype.multiSort = function (sortPriority) {
       params.multiSort = this.options.sortPriority
       return $.fn.bootstrapTable.utils.calculateObjectValue(this.options, queryParams, [params])
     }
-    isSingleSort = false
+    this.isSingleSort = false
     this.initServer(this.options.silentSort)
   }
 
