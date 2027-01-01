@@ -6,7 +6,7 @@
 
 $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   formatAddLevel () {
-    return 'Add Level'
+    return '기준 추가'
   },
 
   formatAdvancedCloseButton () {
@@ -26,7 +26,7 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatCancel () {
-    return 'Cancel'
+    return '취소'
   },
 
   formatClearSearch () {
@@ -34,7 +34,7 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatColumn () {
-    return 'Column'
+    return '열'
   },
 
   formatColumns () {
@@ -50,7 +50,7 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatDeleteLevel () {
-    return 'Delete Level'
+    return '기준 삭제'
   },
 
   formatDetailPagination (totalRows) {
@@ -58,11 +58,11 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatDuplicateAlertDescription () {
-    return 'Please remove or change any duplicate column.'
+    return '다른 열을 고르거나 기준을 삭제하세요.'
   },
 
   formatDuplicateAlertTitle () {
-    return 'Duplicate(s) detected!'
+    return '같은 열을 선택했습니다.'
   },
 
   formatExport () {
@@ -94,7 +94,7 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatMultipleSort () {
-    return 'Multiple Sort'
+    return '여러 열 정렬'
   },
 
   formatNoMatches () {
@@ -102,7 +102,7 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatOrder () {
-    return 'Order'
+    return '순서'
   },
 
   formatPaginationSwitch () {
@@ -154,30 +154,30 @@ $.fn.bootstrapTable.locales['ko-KR'] = $.fn.bootstrapTable.locales['ko'] = {
   },
 
   formatSort () {
-    return 'Sort'
+    return '정렬'
   },
 
   formatSortBy () {
-    return 'Sort by'
+    return '정렬 기준'
   },
 
   formatSortOrders () {
     return {
-      asc: 'Ascending',
-      desc: 'Descending'
+      asc: '오름차순',
+      desc: '내림차순'
     }
   },
 
   formatThenBy () {
-    return 'Then by'
+    return '다음 기준'
   },
 
   formatToggleCustomViewOff () {
-    return 'Hide custom view'
+    return '사용자 지정 보기 숨기기'
   },
 
   formatToggleCustomViewOn () {
-    return 'Show custom view'
+    return '사용자 지정 보기 표시'
   },
 
   formatToggleOff () {
