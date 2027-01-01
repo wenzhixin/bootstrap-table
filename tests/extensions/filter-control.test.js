@@ -524,6 +524,51 @@ describe('filter-control issue #8246', () => {
   })
 })
 
+describe('filter-control focus', () => {
+  it('restores a replaced filter without taking focus back from global search (#7743)', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const data = [{ name: 'alpha' }, { name: 'alpine' }, { name: 'beta' }]
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        search: true,
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [{ field: 'name', filterControl: 'input' }],
+        data
+      })
+      vi.runAllTimers()
+
+      const $filter = $table.find('thead input')
+      const $search = $table.closest('.bootstrap-table').find('.search input')
+
+      $filter.trigger('focus').val('al').trigger('keyup')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual(data.slice(0, 2))
+      expect(document.activeElement).toBe($filter[0])
+
+      $table.bootstrapTable('load', data)
+      vi.runAllTimers()
+      const $replacement = $table.find('thead input')
+
+      expect($replacement[0]).not.toBe($filter[0])
+      expect(document.activeElement).toBe($replacement[0])
+
+      $search.trigger('focus').val('ha').trigger('keyup')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      expect($replacement.val()).toBe('al')
+      expect(document.activeElement).toBe($search[0])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+})
+
 describe('filter-control select options', () => {
   beforeEach(() => {
     // happy-dom has no Option constructor

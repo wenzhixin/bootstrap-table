@@ -214,7 +214,8 @@ export function setValues (that) {
           const fieldToFocusCallback = ((element, cacheElementInfo) => {
             // Closure here to capture the field information
             const closedCallback = () => {
-              if (cacheElementInfo.hasFocus) {
+              // Replacing a focused filter leaves focus on the body. Respect a move to another control.
+              if (cacheElementInfo.hasFocus && document.activeElement === document.body) {
                 element.focus()
               }
 
