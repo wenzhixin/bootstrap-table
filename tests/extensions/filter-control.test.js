@@ -588,6 +588,33 @@ describe('filter-control select options', () => {
     vi.unstubAllGlobals()
   })
 
+  it('populates only the matching select when field names share the first word', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        columns: [
+          { field: 'Item Name', title: '<select class="unrelated"></select>', filterControl: 'select' },
+          { field: 'Item Code', filterControl: 'select', filterData: 'json:{"P1":"Code 1"}' }
+        ],
+        data: [{ 'Item Name': 'Pear', 'Item Code': 'P1' }]
+      })
+
+      const selects = $table.find('thead .filter-control select')
+
+      await vi.waitFor(() => {
+        expect(Array.from(selects[0].options, option => option.value)).toEqual(['', 'Pear'])
+        expect(Array.from(selects[1].options, option => option.value)).toEqual(['', 'P1'])
+        expect($table.find('.unrelated option')).toHaveLength(0)
+      })
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+
   it.each([false, true])('filters a jQuery-formatted cell with searchFormatter=%s', async searchFormatter => {
     const { $ } = await loadFilterControlPrototype()
     const $table = $('<table>').appendTo(document.body)
@@ -686,6 +713,69 @@ describe('filter-control empty array and object values', () => {
       await vi.waitFor(() => {
         expect($table.bootstrapTable('getData')).toEqual([data[0]])
       })
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+})
+
+describe('filter-control fields with spaces (#6985)', () => {
+  it('applies the date limits to the right field', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        columns: [
+          { field: 'Item Start', filterControl: 'datepicker', filterDatepickerOptions: { max: '2025-01-01' } },
+          { field: 'Item End', filterControl: 'datepicker', filterDatepickerOptions: { min: '2025-01-01' } }
+        ]
+      })
+
+      const inputs = $table.find('thead input')
+
+      expect(inputs[0].max).toBe('2025-01-01')
+      expect(inputs[1].min).toBe('2025-01-01')
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+
+  it('restores the value, focus and caret to the same field after a reload', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const data = [{ 'Item Name': 'Pear', 'Item Code': 'P1' }]
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [
+          { field: 'Item Name', filterControl: 'input' },
+          { field: 'Item Code', filterControl: 'input' }
+        ],
+        data
+      })
+
+      const inputs = $table.find('thead input')
+      const table = $table.data('bootstrap.table')
+
+      inputs[0].value = 'Pe'
+      inputs[1].value = 'P1'
+      inputs[1].focus()
+      inputs[1].setSelectionRange(1, 1)
+      table.onColumnSearch({ currentTarget: inputs[1] })
+      $table.bootstrapTable('load', data)
+
+      const restored = $table.find('thead input')
+
+      expect(restored[0].value).toBe('Pe')
+      expect(restored[1].value).toBe('P1')
+      expect(document.activeElement).toBe(restored[1])
+      expect(restored[1].selectionStart).toBe(1)
     } finally {
       $table.bootstrapTable('destroy')
       $table.remove()
