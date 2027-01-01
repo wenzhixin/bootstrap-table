@@ -289,6 +289,7 @@ toc: true
 
   隐藏指定 `field` 的列。
   参数可以是字符串或数组。
+  若多个列共享同一个 `field`，将一并隐藏。
 
 - **示例:** [Show/Hide Column](https://examples.bootstrap-table.com/#methods/show-hide-column.html)
 
@@ -545,6 +546,7 @@ toc: true
 
   显示指定 `field` 的列。
   参数可以是字符串或数组。
+  若多个列共享同一个 `field`，将一并显示。
 
 - **示例:** [Show/Hide Column](https://examples.bootstrap-table.com/#methods/show-hide-column.html)
 
@@ -720,7 +722,7 @@ toc: true
 
 - **详情:**
 
-  更新列的标题。`params` 包含以下属性：
+  更新列的标题。若多个列共享同一个 `field`，将一并更新。`params` 包含以下属性：
 
   * `field`：字段名。
   * `title`：字段标题。

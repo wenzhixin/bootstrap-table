@@ -232,7 +232,8 @@ export default {
   onSort ({ type, currentTarget }) {
     const $this = type === 'keypress' ? $(currentTarget) : $(currentTarget).parent()
     const $this_ = this.$header.find('th').eq($this.index())
-    const column = this.columns[this.fieldsColumnsIndex[$this.data('field')]]
+    const columnIndex = $this.data('fieldIndex')
+    const column = this.columns[columnIndex] || this.columns[this.fieldsColumnsIndex[$this.data('field')]]
 
     this.$header.add(this.$header_).find('span.order').remove()
 

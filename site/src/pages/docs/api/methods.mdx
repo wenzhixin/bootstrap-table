@@ -286,6 +286,7 @@ For example: `$('#table').bootstrapTable('append', data)`
 
   Hide the specified column(s).
   Supports hiding multiple columns at once by passing an array of fields, which triggers only a single re-render.
+  If multiple columns share the same `field`, all of them are hidden together.
 
 - **Example:** [Show/Hide Column](https://examples.bootstrap-table.com/#methods/show-hide-column.html)
 
@@ -542,6 +543,7 @@ For example: `$('#table').bootstrapTable('append', data)`
 
   Show the specified column(s).
   Supports showing multiple columns at once by passing an array of fields, which triggers only a single re-render.
+  If multiple columns share the same `field`, all of them are shown together.
 
 - **Example:** [Show/Hide Column](https://examples.bootstrap-table.com/#methods/show-hide-column.html)
 
@@ -717,7 +719,7 @@ For example: `$('#table').bootstrapTable('append', data)`
 
 - **Detail:**
 
-  Update the field title of the column. The params contain the following properties:
+  Update the field title of the column. If multiple columns share the same `field`, all of them are updated together. The params contain the following properties:
 
   * `field`: the field name.
   * `title`: the field title.
