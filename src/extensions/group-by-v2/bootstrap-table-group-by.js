@@ -21,6 +21,17 @@ const groupBy = (array, f) => {
   return Object.fromEntries(tmpGroups)
 }
 
+const hasValidField = field => field !== '' && field !== null && field !== undefined
+
+const isGroupByEnabled = options => {
+  if (!options.groupBy) {
+    return false
+  }
+  return Array.isArray(options.groupByField) ?
+    options.groupByField.some(hasValidField) :
+    hasValidField(options.groupByField)
+}
+
 Utils.assignIcons($.fn.bootstrapTable.icons, 'collapseGroup', {
   glyphicon: 'glyphicon-chevron-up',
   fa: 'fa-angle-up',
@@ -51,7 +62,7 @@ const _updateSelected = BootstrapTable.prototype.updateSelected
 
 BootstrapTable.prototype.initSort = function (...args) {
   // for custom sort
-  this.enableCustomSort = this.options.groupBy && this.options.groupByField !== ''
+  this.enableCustomSort = isGroupByEnabled(this.options)
   this.tableGroups = []
 
   _initSort.apply(this, args)
@@ -144,11 +155,16 @@ BootstrapTable.prototype.initSort = function (...args) {
 BootstrapTable.prototype.initBody = function (...args) {
   initBodyCaller = true
 
-  this.initSort()
+  // Build the groups in case the core sort was skipped (e.g. with server side
+  // pagination, #5870). It must not run when grouping is disabled, otherwise
+  // the client sort skipped by the core breaks the server side sort (#8629).
+  if (isGroupByEnabled(this.options)) {
+    this.initSort()
+  }
 
   _initBody.apply(this, args)
 
-  if (this.options.groupBy && this.options.groupByField !== '') {
+  if (isGroupByEnabled(this.options)) {
     let checkBox = false
     let visibleColumns = 0
 
@@ -257,7 +273,7 @@ BootstrapTable.prototype.updateSelected = function (...args) {
   if (!initBodyCaller) {
     _updateSelected.apply(this, args)
 
-    if (this.options.groupBy && this.options.groupByField !== '') {
+    if (isGroupByEnabled(this.options)) {
       this.selectGroup.forEach(item => {
         item.group.prop('checked', item.item.filter(':enabled').length ===
           item.item.filter(':enabled').filter(':checked').length)
@@ -324,7 +340,7 @@ BootstrapTable.prototype.getGroupByFields = function () {
 
 $.BootstrapTable = class extends $.BootstrapTable {
   scrollTo (params) {
-    if (this.options.groupBy) {
+    if (isGroupByEnabled(this.options)) {
       let options = { unit: 'px', value: 0 }
 
       if (typeof params === 'object') {
