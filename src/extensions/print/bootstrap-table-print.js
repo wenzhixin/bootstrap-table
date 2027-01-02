@@ -318,10 +318,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
       if (!colName) {
         return data
       }
-      let reverse = sortOrder !== 'asc'
+      const order = sortOrder === 'asc' ? 1 : -1
 
-      reverse = -(+reverse || -1)
-      return data.sort((a, b) => reverse * a[colName].localeCompare(b[colName]))
+      return data.sort((a, b) => Utils.sort(
+        Utils.getItemField(a, colName), Utils.getItemField(b, colName), order, this.options))
     }
 
     const filterRow = (row, filters) => {

@@ -25,24 +25,24 @@ async function loadPrint () {
   return { $ }
 }
 
+function fakePrintWindow (writtenPages) {
+  return {
+    focus: () => {},
+    addEventListener: () => {},
+    print: () => {},
+    document: {
+      write: html => writtenPages.push(html),
+      close: () => {},
+      documentElement: document.createElement('html')
+    }
+  }
+}
+
 describe('print column title escaping (#8484)', () => {
   afterEach(() => {
     document.body.innerHTML = ''
     vi.restoreAllMocks()
   })
-
-  function fakePrintWindow (writtenPages) {
-    return {
-      focus: () => {},
-      addEventListener: () => {},
-      print: () => {},
-      document: {
-        write: html => writtenPages.push(html),
-        close: () => {},
-        documentElement: document.createElement('html')
-      }
-    }
-  }
 
   it('escapes updated titles in the printed table header', async () => {
     const { $ } = await loadPrint()
@@ -105,5 +105,57 @@ describe('print column title escaping (#8484)', () => {
         $table.bootstrapTable('destroy')
       }
     }
+  })
+})
+
+describe('print sort column', () => {
+  afterEach(() => {
+    document.body.innerHTML = ''
+    vi.restoreAllMocks()
+  })
+
+  async function printedValues (options, field = 'a') {
+    const { $ } = await loadPrint()
+
+    document.body.innerHTML = '<table id="print-test"></table>'
+    const $table = $('#print-test').bootstrapTable({
+      showPrint: true,
+      printSortColumn: field,
+      columns: [{ field, title: 'A' }],
+      ...options
+    })
+    const writtenPages = []
+
+    vi.spyOn(window, 'open').mockReturnValue(fakePrintWindow(writtenPages))
+
+    try {
+      const instance = $table.data('bootstrap.table')
+
+      instance.doPrint(instance.getData())
+
+      return [...writtenPages[0].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(match => match[1])
+    } finally {
+      $table.bootstrapTable('destroy')
+    }
+  }
+
+  it('sorts numbers by value', async () => {
+    const data = [{ a: 10 }, { a: 9 }, { a: 100 }]
+
+    expect(await printedValues({ data })).toEqual(['9', '10', '100'])
+    expect(await printedValues({ data, printSortOrder: 'desc' })).toEqual(['100', '10', '9'])
+  })
+
+  it('sorts rows with empty values', async () => {
+    const data = [{ a: 'b' }, { a: null }, { a: 'a' }]
+
+    expect(await printedValues({ data })).toEqual(['-', 'a', 'b'])
+    expect(await printedValues({ data, sortEmptyLast: true })).toEqual(['a', 'b', '-'])
+  })
+
+  it('sorts by a nested field', async () => {
+    const data = [{ a: { b: 'y' } }, { a: { b: 'x' } }]
+
+    expect(await printedValues({ data }, 'a.b')).toEqual(['x', 'y'])
   })
 })
