@@ -45,7 +45,13 @@ export function getCurrentControl (that, control) {
   }
 
   const getField = element => $(element).closest('[data-field]').data('field')
-  const $current = $controls.filter((_, element) => getField(element) === getField(control))
+  const field = getField(control)
+
+  if (field === undefined) {
+    return control
+  }
+
+  const $current = $controls.filter((_, element) => getField(element) === field)
 
   return $current.length > 0 ? $current.get(0) : control
 }
