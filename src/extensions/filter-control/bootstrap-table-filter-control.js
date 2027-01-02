@@ -257,7 +257,9 @@ $.BootstrapTable = class extends $.BootstrapTable {
 
               if ($.inArray(key, that.header.fields) !== -1) {
                 if (value === undefined || value === null) {
-                  tmpItemIsExpected = false
+                  tmpItemIsExpected = thisColumn && thisColumn.filterCustomSearch ?
+                    that.isValueExpected(filterValue, value, thisColumn, key) :
+                    false
                 } else if (typeof value === 'object' && thisColumn.filterCustomSearch) {
                   itemIsExpected.push(that.isValueExpected(rawFilterValue, value, thisColumn, key))
                 } else if (Utils.isDomNode(value)) {
@@ -298,63 +300,65 @@ $.BootstrapTable = class extends $.BootstrapTable {
   }
 
   isValueExpected (searchValue, value, column, key) {
-    let tmpItemIsExpected
+    let tmpItemIsExpected = false
 
-    if (column.filterControl === 'select') {
-      value = Utils.removeHTML(value.toString().toLowerCase())
-    }
+    if (value !== undefined && value !== null) {
+      if (column.filterControl === 'select') {
+        value = Utils.removeHTML(value.toString().toLowerCase())
+      }
 
-    if (this.options.searchAccentNeutralise) {
-      value = Utils.normalizeAccent(value)
-    }
+      if (this.options.searchAccentNeutralise) {
+        value = Utils.normalizeAccent(value)
+      }
 
-    if (
-      column.filterStrictSearch ||
-      column.filterControl === 'select' && column.passed.filterStrictSearch !== false
-    ) {
-      tmpItemIsExpected = value.toString().toLowerCase() === searchValue.toString().toLowerCase()
-    } else if (column.filterStartsWithSearch) {
-      tmpItemIsExpected = `${value}`.toLowerCase().indexOf(searchValue) === 0
-    } else if (column.filterControl === 'datepicker') {
-      tmpItemIsExpected = new Date(value).getTime() === new Date(searchValue).getTime()
-    } else if (this.options.regexSearch) {
-      tmpItemIsExpected = Utils.regexCompare(value, searchValue)
-    } else {
-      tmpItemIsExpected = `${value}`.toLowerCase().includes(searchValue)
-    }
+      if (
+        column.filterStrictSearch ||
+        column.filterControl === 'select' && column.passed.filterStrictSearch !== false
+      ) {
+        tmpItemIsExpected = value.toString().toLowerCase() === searchValue.toString().toLowerCase()
+      } else if (column.filterStartsWithSearch) {
+        tmpItemIsExpected = `${value}`.toLowerCase().indexOf(searchValue) === 0
+      } else if (column.filterControl === 'datepicker') {
+        tmpItemIsExpected = new Date(value).getTime() === new Date(searchValue).getTime()
+      } else if (this.options.regexSearch) {
+        tmpItemIsExpected = Utils.regexCompare(value, searchValue)
+      } else {
+        tmpItemIsExpected = `${value}`.toLowerCase().includes(searchValue)
+      }
 
-    const largerSmallerEqualsRegex = /(?:(<=|=>|=<|>=|>|<)(?:\s+)?(\d+)?|(\d+)?(\s+)?(<=|=>|=<|>=|>|<))/gm
-    const matches = largerSmallerEqualsRegex.exec(searchValue)
+      const largerSmallerEqualsRegex = /(?:(<=|=>|=<|>=|>|<)(?:\s+)?(\d+)?|(\d+)?(\s+)?(<=|=>|=<|>=|>|<))/gm
+      const matches = largerSmallerEqualsRegex.exec(searchValue)
 
-    if (matches) {
-      const operator = matches[1] || `${matches[5]}l`
-      const comparisonValue = matches[2] || matches[3]
-      const int = parseInt(value, 10)
-      const comparisonInt = parseInt(comparisonValue, 10)
+      if (matches) {
+        const operator = matches[1] || `${matches[5]}l`
+        const comparisonValue = matches[2] || matches[3]
+        const int = parseInt(value, 10)
+        const comparisonInt = parseInt(comparisonValue, 10)
 
-      switch (operator) {
-        case '>':
-        case '<l':
-          tmpItemIsExpected = int > comparisonInt
-          break
-        case '<':
-        case '>l':
-          tmpItemIsExpected = int < comparisonInt
-          break
-        case '<=':
-        case '=<':
-        case '>=l':
-        case '=>l':
-          tmpItemIsExpected = int <= comparisonInt
-          break
-        case '>=':
-        case '=>':
-        case '<=l':
-        case '=<l':
-          tmpItemIsExpected = int >= comparisonInt
-          break
-        default:
-          break
+        switch (operator) {
+          case '>':
+          case '<l':
+            tmpItemIsExpected = int > comparisonInt
+            break
+          case '<':
+          case '>l':
+            tmpItemIsExpected = int < comparisonInt
+            break
+          case '<=':
+          case '=<':
+          case '>=l':
+          case '=>l':
+            tmpItemIsExpected = int <= comparisonInt
+            break
+          case '>=':
+          case '=>':
+          case '<=l':
+          case '=<l':
+            tmpItemIsExpected = int >= comparisonInt
+            break
+          default:
+            break
+        }
       }
     }
 
