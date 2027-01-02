@@ -247,23 +247,23 @@ $.BootstrapTable = class extends $.BootstrapTable {
 
       if (this.options.filterControl) {
         this.$el.on('column-search.bs.table', (e, field, text) => {
-          let isNewField = true
-
-          for (let i = 0; i < this._filterControls.length; i++) {
-            if (this._filterControls[i].field === field) {
-              this._filterControls[i].text = text
-              isNewField = false
-              break
-            }
+          if (field === undefined) {
+            return
           }
-          if (isNewField) {
+
+          this._filterControls = this._filterControls.filter(item => item.field !== field)
+          if (text !== '') {
             this._filterControls.push({
               field,
               text
             })
           }
 
-          UtilsCookie.setCookie(this, UtilsCookie.cookieIds.filterControl, JSON.stringify(this._filterControls))
+          if (this._filterControls.length > 0) {
+            UtilsCookie.setCookie(this, UtilsCookie.cookieIds.filterControl, JSON.stringify(this._filterControls))
+          } else if (this.options.cookie && UtilsCookie.isCookieEnabled(this, UtilsCookie.cookieIds.filterControl)) {
+            UtilsCookie.deleteCookie(this, UtilsCookie.cookieIds.filterControl)
+          }
         }).on('created-controls.bs.table', UtilsCookie.initCookieFilters(this))
       }
     }
@@ -537,6 +537,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
   deleteCookie (cookieName) {
     if (!cookieName || !this.options.cookie) {
       return
+    }
+
+    if (cookieName === 'filterControl') {
+      this._filterControls = []
     }
 
     UtilsCookie.deleteCookie(this, UtilsCookie.cookieIds[cookieName])

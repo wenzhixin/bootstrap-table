@@ -124,6 +124,8 @@ $.BootstrapTable = class extends $.BootstrapTable {
       // Make sure that the internal variables are set correctly
       this._valuesFilterControl = []
       this._initialized = false
+      this._filterDefaultsApplied = false
+      this._filterDefaultsCleared = false
       this._usingMultipleSelect = false
       this._isRendering = false
 
@@ -194,6 +196,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
 
     UtilsFilterControl.createControls(this, UtilsFilterControl.getControlContainer(this))
     this._initialized = true
+    this._filterDefaultsApplied = true
   }
 
   initSearch () {
@@ -429,32 +432,50 @@ $.BootstrapTable = class extends $.BootstrapTable {
     const cookies = UtilsFilterControl.collectBootstrapTableFilterCookies()
     const controls = UtilsFilterControl.getSearchControls(that)
     // const search = Utils.getSearchInput(this)
-    let hasValues = false
+    const isNonEmpty = value => Array.isArray(value) ?
+      value.length > 0 :
+      value !== '' && value !== null && value !== undefined
+    let hasValues = !Utils.isEmptyObject(this.filterColumnsPartial)
 
     // Clear cache values
     $.each(that._valuesFilterControl, (i, item) => {
-      hasValues = hasValues ? true : item.value !== ''
+      hasValues = hasValues || isNonEmpty(item.value)
       item.value = ''
     })
 
     // Clear controls in UI
     $.each(controls, (i, item) => {
+      hasValues = hasValues || isNonEmpty($(item).val())
       item.value = ''
     })
+    if (that.options.height && !that.options.filterControlContainer) {
+      that.$header.find('select, input:not([type="checkbox"]):not([type="radio"])').each((i, item) => {
+        item.value = ''
+      })
+    }
 
-    // Cache controls again
-    UtilsFilterControl.setValues(that)
+    if (hasValues) {
+      this._filterDefaultsCleared = true
+    }
 
-    // clear cookies once the filters are clean
-    setTimeout(() => {
-      if (cookies && cookies.length > 0) {
-        $.each(cookies, (i, item) => {
-          if (that.deleteCookie !== undefined) {
-            that.deleteCookie(item)
-          }
-        })
+    // Cache cleared values so re-renders do not snap unfocused controls back to filterDefault
+    UtilsFilterControl.cacheValues(that)
+
+    // Clear persisted filter cookies immediately so reloads or subsequent column-search events
+    // cannot resurrect stale filter state across any configured cookieStorage backend
+    if (typeof that.deleteCookie === 'function') {
+      const toDelete = new Set(cookies || [])
+
+      if (
+        that.options.cookie &&
+        (!Array.isArray(that.options.cookiesEnabled) || that.options.cookiesEnabled.includes('bs.table.filterControl'))
+      ) {
+        toDelete.add('filterControl')
       }
-    }, that.options.searchTimeOut)
+      toDelete.forEach(item => {
+        that.deleteCookie(item)
+      })
+    }
 
     // If there is not any value in the controls exit this method
     if (!hasValues) {
@@ -522,6 +543,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
       const elementValue = $element.val()
       const text = elementValue ? elementValue.trim() : ''
       const $field = $element.closest('[data-field]').data('field')
+
+      if ($field === undefined) {
+        return
+      }
 
       // Skip empty values on the initial render: the cookie extension
       // persists every column-search event, and an empty one here (before

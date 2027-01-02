@@ -137,6 +137,23 @@ export function getCursorPosition (el) {
   return -1
 }
 
+function hasSelectDefaultOption (selectControl, filterDefault) {
+  if (filterDefault === undefined || filterDefault === null || filterDefault === '') {
+    return true
+  }
+
+  const target = Utils.removeHTML(Utils.unescapeHTML(String(filterDefault).trim()))
+  const options = getOptionsFromSelectControl(selectControl)
+
+  for (let i = 0; i < options.length; i++) {
+    if (options[i].value === target || options[i].text === target) {
+      return true
+    }
+  }
+
+  return false
+}
+
 export function cacheValues (that) {
   const searchControls = getSearchControls(that)
 
@@ -154,9 +171,25 @@ export function cacheValues (that) {
       $field = that.$el.find(`.${fieldClass}`)
     }
 
+    const field = $field.closest('[data-field]').data('field')
+    const value = $field.val()
+    const column = that.columns && that.fieldsColumnsIndex ?
+      that.columns[that.fieldsColumnsIndex[field]] :
+      undefined
+
+    if (
+      $field.is('select') &&
+      value === '' &&
+      !that._filterDefaultsCleared &&
+      column &&
+      !hasSelectDefaultOption($field, column.filterDefault)
+    ) {
+      return
+    }
+
     that._valuesFilterControl.push({
-      field: $field.closest('[data-field]').data('field'),
-      value: $field.val(),
+      field,
+      value,
       position: getCursorPosition($field.get(0)),
       hasFocus: $field.is(':focus')
     })
@@ -210,7 +243,17 @@ export function setValues (that) {
       result = that._valuesFilterControl.filter(valueObj => valueObj.field === field)
 
       if (result.length > 0) {
-        if (result[0].hasFocus || result[0].value) {
+        const cachedValue = result[0].value
+        const isEmptyCachedValue = Array.isArray(cachedValue) ?
+          cachedValue.length === 0 :
+          cachedValue === ''
+        const hasActiveFilter = that.filterColumnsPartial &&
+          that.filterColumnsPartial[field] !== undefined &&
+          that.filterColumnsPartial[field] !== ''
+        const hasCachedValue = Array.isArray(cachedValue) ||
+          cachedValue !== null && cachedValue !== undefined
+
+        if (result[0].hasFocus || hasCachedValue && !(isEmptyCachedValue && hasActiveFilter)) {
           const fieldToFocusCallback = ((element, cacheElementInfo) => {
             // Closure here to capture the field information
             const closedCallback = () => {
@@ -222,13 +265,20 @@ export function setValues (that) {
               if (Array.isArray(cacheElementInfo.value)) {
                 const $element = $(element)
 
+                $element.find('option').prop('selected', false)
                 $.each(cacheElementInfo.value, function (i, e) {
                   $element.find(Utils.sprintf('option[value=\'%s\']', e)).prop('selected', true)
                 })
-              } else {
+              } else if (
+                cacheElementInfo.value !== null &&
+                cacheElementInfo.value !== undefined &&
+                element.value !== cacheElementInfo.value
+              ) {
                 element.value = cacheElementInfo.value
               }
-              setCaretPosition(element, cacheElementInfo.position)
+              if (cacheElementInfo.hasFocus) {
+                setCaretPosition(element, cacheElementInfo.position)
+              }
             }
 
             return closedCallback
@@ -429,8 +479,8 @@ export function createControls (that, header) {
       }
     }
 
-    // Filtering by default when it is set.
-    if (column.filterControl && '' !== column.filterDefault && 'undefined' !== typeof column.filterDefault) {
+    // Filtering by default when it is set on initial setup.
+    if (!that._filterDefaultsApplied && column.filterControl && '' !== column.filterDefault && 'undefined' !== typeof column.filterDefault) {
       if (Utils.isEmptyObject(that.filterColumnsPartial)) {
         that.filterColumnsPartial = {}
       }
