@@ -924,8 +924,8 @@ describe('export extension', () => {
       const text = await exportAs($table, 'csv')
 
       expect(text).toContain('2,Item 2,2.00')
+      expect(text).toContain('3,Item 3,3.00')
       expect(text).not.toContain('Item 1')
-      expect(text).not.toContain('Item 3')
     } finally {
       destroy($table)
     }

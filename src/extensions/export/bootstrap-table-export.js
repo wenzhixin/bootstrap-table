@@ -562,11 +562,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
       return saved
     }
 
-    // Basic type exports the current page only, as the rendered rows did before:
-    // slice the full data first, then skip hidden rows like the body renderer does
-    const data = this.filterHiddenRows(
-      this.getData({ useCurrentPage: true, includeHiddenRows: true })
-    )
+    const data = this.getData({ useCurrentPage: true })
     const saved = save(data) !== false
 
     if (saved) {
