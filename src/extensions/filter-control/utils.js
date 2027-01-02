@@ -137,6 +137,23 @@ export function getCursorPosition (el) {
   return -1
 }
 
+function hasSelectDefaultOption (selectControl, filterDefault) {
+  if (filterDefault === undefined || filterDefault === null || filterDefault === '') {
+    return true
+  }
+
+  const target = Utils.removeHTML(Utils.unescapeHTML(String(filterDefault).trim()))
+  const options = getOptionsFromSelectControl(selectControl)
+
+  for (let i = 0; i < options.length; i++) {
+    if (options[i].value === target || options[i].text === target) {
+      return true
+    }
+  }
+
+  return false
+}
+
 export function cacheValues (that) {
   const searchControls = getSearchControls(that)
 
@@ -154,9 +171,25 @@ export function cacheValues (that) {
       $field = that.$el.find(`.${fieldClass}`)
     }
 
+    const field = $field.closest('[data-field]').data('field')
+    const value = $field.val()
+    const column = that.columns && that.fieldsColumnsIndex ?
+      that.columns[that.fieldsColumnsIndex[field]] :
+      undefined
+
+    if (
+      $field.is('select') &&
+      value === '' &&
+      !that._filterDefaultsCleared &&
+      column &&
+      !hasSelectDefaultOption($field, column.filterDefault)
+    ) {
+      return
+    }
+
     that._valuesFilterControl.push({
-      field: $field.closest('[data-field]').data('field'),
-      value: $field.val(),
+      field,
+      value,
       position: getCursorPosition($field.get(0)),
       hasFocus: $field.is(':focus')
     })
@@ -211,10 +244,16 @@ export function setValues (that) {
 
       if (result.length > 0) {
         const cachedValue = result[0].value
+        const isEmptyCachedValue = Array.isArray(cachedValue) ?
+          cachedValue.length === 0 :
+          cachedValue === ''
+        const hasActiveFilter = that.filterColumnsPartial &&
+          that.filterColumnsPartial[field] !== undefined &&
+          that.filterColumnsPartial[field] !== ''
         const hasCachedValue = Array.isArray(cachedValue) ||
           cachedValue !== null && cachedValue !== undefined
 
-        if (result[0].hasFocus || hasCachedValue) {
+        if (result[0].hasFocus || hasCachedValue && !(isEmptyCachedValue && hasActiveFilter)) {
           const fieldToFocusCallback = ((element, cacheElementInfo) => {
             // Closure here to capture the field information
             const closedCallback = () => {

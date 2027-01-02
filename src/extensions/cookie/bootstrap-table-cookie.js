@@ -261,7 +261,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
 
           if (this._filterControls.length > 0) {
             UtilsCookie.setCookie(this, UtilsCookie.cookieIds.filterControl, JSON.stringify(this._filterControls))
-          } else {
+          } else if (this.options.cookie && UtilsCookie.isCookieEnabled(this, UtilsCookie.cookieIds.filterControl)) {
             UtilsCookie.deleteCookie(this, UtilsCookie.cookieIds.filterControl)
           }
         }).on('created-controls.bs.table', UtilsCookie.initCookieFilters(this))

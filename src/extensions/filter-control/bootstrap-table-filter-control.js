@@ -125,6 +125,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
       this._valuesFilterControl = []
       this._initialized = false
       this._filterDefaultsApplied = false
+      this._filterDefaultsCleared = false
       this._usingMultipleSelect = false
       this._isRendering = false
 
@@ -449,6 +450,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
       })
     }
 
+    if (hasValues) {
+      this._filterDefaultsCleared = true
+    }
+
     // Cache cleared values so re-renders do not snap unfocused controls back to filterDefault
     UtilsFilterControl.cacheValues(that)
 
@@ -457,7 +462,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
     if (typeof that.deleteCookie === 'function') {
       const toDelete = new Set(cookies || [])
 
-      if (that.options.cookie) {
+      if (
+        that.options.cookie &&
+        (!Array.isArray(that.options.cookiesEnabled) || that.options.cookiesEnabled.includes('bs.table.filterControl'))
+      ) {
         toDelete.add('filterControl')
       }
       toDelete.forEach(item => {
