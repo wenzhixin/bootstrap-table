@@ -390,6 +390,12 @@ export function createControls (that, header) {
       return
     }
 
+    // jQuery parses data-filter-default attributes such as 2 and true as numbers
+    // and booleans, but both the control values and the search terms are strings.
+    if (['number', 'boolean'].includes(typeof column.filterDefault)) {
+      column.filterDefault = String(column.filterDefault)
+    }
+
     if (!column.filterControl && !that.options.filterControlContainer) {
       html.push('<div class="no-filter-control"></div>')
     } else if (that.options.filterControlContainer) {
@@ -546,7 +552,7 @@ export function createControls (that, header) {
           const $datepicker = header.find(`.date-filter-control.bootstrap-table-filter-control-${escapeID(field)}`)
 
           if (filterDefault) {
-            $datepicker.value(filterDefault)
+            $datepicker.val(filterDefault)
           }
 
           if (filterDatepickerOptions.min) {

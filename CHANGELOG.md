@@ -31,6 +31,7 @@ ChangeLog
 - **Update(filter-control):** Fixed caret restoration after filtering.
 - **Update(filter-control):** Passed Enter keyCode when `triggerSearch` fires keyup.
 - **Update(filter-control):** Kept `_initialized` true after a no-op column toggle.
+- **Update(filter-control):** Fixed numeric and boolean `filterDefault` values, and default dates in the datepicker.
 - **Update(group-by-v2):** Fixed `isCollapsed` to handle function returning array for `groupByCollapsedGroups`.
 
 ### 1.27.3

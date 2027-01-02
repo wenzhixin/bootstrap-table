@@ -582,10 +582,97 @@ describe('filter-control select options', () => {
         return option
       })
     }
+
+    // happy-dom re-adds every option in add() and can select the wrong one
+    vi.spyOn(HTMLSelectElement.prototype, 'add').mockImplementation(function (option) {
+      const { selected } = option
+
+      option.selected = false
+      this.appendChild(option)
+      if (selected) {
+        option.selected = true
+      }
+    })
   })
 
   afterEach(() => {
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
+  })
+
+  it.each([0, 2])('applies a numeric data-filter-default of %i when loading rows', async filterDefault => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="code" data-filter-control="select" data-filter-default="${filterDefault}">Code</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({ filterControl: true })
+      $table.bootstrapTable('load', [{ code: 0 }, { code: 2 }, { code: 20 }])
+      vi.runAllTimers()
+
+      expect($table.find('thead select').val()).toBe(String(filterDefault))
+      expect($table.bootstrapTable('getData')).toEqual([{ code: filterDefault }])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
+  it.each([true, false])('applies a boolean data-filter-default of %s when loading rows', async filterDefault => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="active" data-filter-control="select" data-filter-default="${filterDefault}">Active</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({ filterControl: true })
+      $table.bootstrapTable('load', [{ active: true }, { active: false }])
+      vi.runAllTimers()
+
+      expect($table.find('thead select').val()).toBe(String(filterDefault))
+      expect($table.bootstrapTable('getData')).toEqual([{ active: filterDefault }])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
+  it.each([
+    ['2020-01-01', '2020-01-01'],
+    ['0', '']
+  ])('creates a datepicker with a data-filter-default of %s', async (filterDefault, value) => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $(`
+      <table>
+        <thead><tr>
+          <th data-field="date" data-filter-control="datepicker" data-filter-default="${filterDefault}">Date</th>
+        </tr></thead>
+      </table>
+    `).appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({ filterControl: true })
+
+      expect($table.find('input[type=date]').val()).toBe(value)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
   })
 
   it.each([false, true])('filters a jQuery-formatted cell with searchFormatter=%s', async searchFormatter => {
