@@ -25,24 +25,24 @@ async function loadPrint () {
   return { $ }
 }
 
+function fakePrintWindow (writtenPages) {
+  return {
+    focus: () => {},
+    addEventListener: () => {},
+    print: () => {},
+    document: {
+      write: html => writtenPages.push(html),
+      close: () => {},
+      documentElement: document.createElement('html')
+    }
+  }
+}
+
 describe('print column title escaping (#8484)', () => {
   afterEach(() => {
     document.body.innerHTML = ''
     vi.restoreAllMocks()
   })
-
-  function fakePrintWindow (writtenPages) {
-    return {
-      focus: () => {},
-      addEventListener: () => {},
-      print: () => {},
-      document: {
-        write: html => writtenPages.push(html),
-        close: () => {},
-        documentElement: document.createElement('html')
-      }
-    }
-  }
 
   it('escapes updated titles in the printed table header', async () => {
     const { $ } = await loadPrint()
@@ -124,27 +124,16 @@ describe('print sort column', () => {
       columns: [{ field, title: 'A' }],
       ...options
     })
-    let html = ''
+    const writtenPages = []
 
-    vi.spyOn(window, 'open').mockReturnValue({
-      focus: () => {},
-      addEventListener: () => {},
-      print: () => {},
-      document: {
-        write: page => {
-          html = page
-        },
-        close: () => {},
-        documentElement: document.createElement('html')
-      }
-    })
+    vi.spyOn(window, 'open').mockReturnValue(fakePrintWindow(writtenPages))
 
     try {
       const instance = $table.data('bootstrap.table')
 
       instance.doPrint(instance.getData())
 
-      return [...html.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(match => match[1])
+      return [...writtenPages[0].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(match => match[1])
     } finally {
       $table.bootstrapTable('destroy')
     }
