@@ -471,6 +471,19 @@ export function createControls (that, header) {
   })
 
   if (addedFilterControl) {
+    const scheduleSearch = (currentTarget, keyCode, isInitial) => {
+      // A server response can replace the controls before this timer fires (#7111).
+      const field = $(currentTarget).closest('[data-field]').data('field')
+      const timeoutIds = that._filterControlTimeoutIds || (that._filterControlTimeoutIds = new Map())
+      const timerKey = field !== undefined ? field : currentTarget
+
+      clearTimeout(timeoutIds.get(timerKey) || 0)
+      timeoutIds.set(timerKey, setTimeout(() => {
+        timeoutIds.delete(timerKey)
+        that.onColumnSearch({ currentTarget, field, keyCode, isInitial })
+      }, that.options.searchTimeOut))
+    }
+
     header.off('keyup', 'input').on('keyup', 'input', ({ currentTarget, keyCode }, obj) => {
       keyCode = obj?.keyCode ?? keyCode
       const isInitial = obj?.isInitial === true
@@ -489,10 +502,7 @@ export function createControls (that, header) {
         return
       }
 
-      clearTimeout(currentTarget.timeoutId || 0)
-      currentTarget.timeoutId = setTimeout(() => {
-        that.onColumnSearch({ currentTarget, keyCode, isInitial })
-      }, that.options.searchTimeOut)
+      scheduleSearch(currentTarget, keyCode, isInitial)
     })
 
     header.off('change', 'select').on('change', 'select', ({ currentTarget, keyCode }, obj) => {
@@ -506,10 +516,7 @@ export function createControls (that, header) {
 
       $selectControl.val(normalizedValue)
 
-      clearTimeout(currentTarget.timeoutId || 0)
-      currentTarget.timeoutId = setTimeout(() => {
-        that.onColumnSearch({ currentTarget, keyCode, isInitial })
-      }, that.options.searchTimeOut)
+      scheduleSearch(currentTarget, keyCode, isInitial)
     })
 
     header.off('mouseup', 'input:not([type=radio])').on('mouseup', 'input:not([type=radio])', ({ currentTarget, keyCode }) => {
@@ -524,19 +531,13 @@ export function createControls (that, header) {
         const newValue = $input.val()
 
         if (newValue === '') {
-          clearTimeout(currentTarget.timeoutId || 0)
-          currentTarget.timeoutId = setTimeout(() => {
-            that.onColumnSearch({ currentTarget, keyCode })
-          }, that.options.searchTimeOut)
+          scheduleSearch(currentTarget, keyCode)
         }
       }, 1)
     })
 
     header.off('change', 'input[type=radio]').on('change', 'input[type=radio]', ({ currentTarget, keyCode }) => {
-      clearTimeout(currentTarget.timeoutId || 0)
-      currentTarget.timeoutId = setTimeout(() => {
-        that.onColumnSearch({ currentTarget, keyCode })
-      }, that.options.searchTimeOut)
+      scheduleSearch(currentTarget, keyCode)
     })
 
     // See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
@@ -566,10 +567,7 @@ export function createControls (that, header) {
           }
 
           $datepicker.on('change', ({ currentTarget }) => {
-            clearTimeout(currentTarget.timeoutId || 0)
-            currentTarget.timeoutId = setTimeout(() => {
-              that.onColumnSearch({ currentTarget })
-            }, that.options.searchTimeOut)
+            scheduleSearch(currentTarget)
           })
         }
       })

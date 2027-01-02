@@ -492,7 +492,7 @@ $.BootstrapTable = class extends $.BootstrapTable {
   }
 
   // EVENTS
-  onColumnSearch ({ currentTarget, keyCode, isInitial }) {
+  onColumnSearch ({ currentTarget, field, keyCode, isInitial }) {
     if (UtilsFilterControl.isKeyAllowed(keyCode)) {
       return
     }
@@ -521,7 +521,9 @@ $.BootstrapTable = class extends $.BootstrapTable {
       const $element = $(element)
       const elementValue = $element.val()
       const text = elementValue ? elementValue.trim() : ''
-      const $field = $element.closest('[data-field]').data('field')
+      const $field = element === currentTarget && field !== undefined ?
+        field :
+        $element.closest('[data-field]').data('field')
 
       // Skip empty values on the initial render: the cookie extension
       // persists every column-search event, and an empty one here (before
