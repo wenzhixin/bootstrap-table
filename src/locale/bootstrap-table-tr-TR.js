@@ -7,7 +7,7 @@
 
 $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   formatAddLevel () {
-    return 'Add Level'
+    return 'Seviye Ekle'
   },
 
   formatAdvancedCloseButton () {
@@ -27,7 +27,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatCancel () {
-    return 'Cancel'
+    return 'İptal'
   },
 
   formatClearSearch () {
@@ -35,7 +35,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatColumn () {
-    return 'Column'
+    return 'Sütun'
   },
 
   formatColumns () {
@@ -43,7 +43,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatColumnsToggleAll () {
-    return 'Tümünü Kapat'
+    return 'Tümünü Aç/Kapat'
   },
 
   formatCopyRows () {
@@ -51,7 +51,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatDeleteLevel () {
-    return 'Delete Level'
+    return 'Seviye Sil'
   },
 
   formatDetailPagination (totalRows) {
@@ -59,11 +59,11 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatDuplicateAlertDescription () {
-    return 'Please remove or change any duplicate column.'
+    return 'Lütfen yinelenen sütunları kaldırın veya değiştirin.'
   },
 
   formatDuplicateAlertTitle () {
-    return 'Duplicate(s) detected!'
+    return 'Yinelenen sütun var!'
   },
 
   formatExport () {
@@ -95,7 +95,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatMultipleSort () {
-    return 'Multiple Sort'
+    return 'Çoklu Sıralama'
   },
 
   formatNoMatches () {
@@ -103,7 +103,7 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
   },
 
   formatOrder () {
-    return 'Order'
+    return 'Sıralama Yönü'
   },
 
   formatPaginationSwitch () {
@@ -148,37 +148,37 @@ $.fn.bootstrapTable.locales['tr-TR'] = $.fn.bootstrapTable.locales['tr'] = {
 
   formatShowingRows (pageFrom, pageTo, totalRows, totalNotFiltered) {
     if (totalNotFiltered !== undefined && totalNotFiltered > 0 && totalNotFiltered > totalRows) {
-      return `${totalRows} kayıttan ${pageFrom}-${pageTo} arası gösteriliyor (${totalNotFiltered} toplam satır filtrelendi).`
+      return `${totalRows} kayıttan ${pageFrom}-${pageTo} arası gösteriliyor (toplam ${totalNotFiltered} satır arasından filtrelendi).`
     }
 
     return `${totalRows} kayıttan ${pageFrom}-${pageTo} arası gösteriliyor.`
   },
 
   formatSort () {
-    return 'Sort'
+    return 'Sırala'
   },
 
   formatSortBy () {
-    return 'Sort by'
+    return 'Sıralama ölçütü'
   },
 
   formatSortOrders () {
     return {
-      asc: 'Ascending',
-      desc: 'Descending'
+      asc: 'Artan',
+      desc: 'Azalan'
     }
   },
 
   formatThenBy () {
-    return 'Then by'
+    return 'Sonraki ölçüt'
   },
 
   formatToggleCustomViewOff () {
-    return 'Hide custom view'
+    return 'Özel Görünümü Gizle'
   },
 
   formatToggleCustomViewOn () {
-    return 'Show custom view'
+    return 'Özel Görünümü Göster'
   },
 
   formatToggleOff () {

@@ -452,6 +452,23 @@ describe('normalizeAccent', () => {
     expect(string.normalizeAccent('مرحبا')).toBe('مرحبا') // Arabic characters should remain unchanged
   })
 
+  it('should remove Arabic vowel marks and hamza', () => {
+    expect(string.normalizeAccent('أحمد')).toBe('احمد')
+    expect(string.normalizeAccent('إسلام')).toBe('اسلام')
+    expect(string.normalizeAccent('آمال')).toBe('امال')
+    expect(string.normalizeAccent('مُحَمَّد')).toBe('محمد')
+  })
+
+  it('should remove Hebrew points', () => {
+    expect(string.normalizeAccent('שָׁלוֹם')).toBe('שלום')
+  })
+
+  it('should keep marks that make another letter', () => {
+    expect(string.normalizeAccent('हिंदी')).toBe('हिंदी')
+    expect(string.normalizeAccent('ที่นี่')).toBe('ที่นี่')
+    expect(string.normalizeAccent('が')).not.toBe(string.normalizeAccent('か'))
+  })
+
   it('should handle edge cases', () => {
     // Test very long strings
     const longString = 'Á'.repeat(1000)
@@ -476,6 +493,12 @@ describe('findAccentNeutralMatch', () => {
 
   it('should keep combining marks of decomposed input', () => {
     expect(string.findAccentNeutralMatch('Mu\u0308ller', 'mu')).toBe('Mu\u0308')
+  })
+
+  it('should keep the marks of Arabic and Hebrew text', () => {
+    expect(string.findAccentNeutralMatch('أحمد علي', 'احمد')).toBe('أحمد')
+    expect(string.findAccentNeutralMatch('السيد مُحَمَّد علي', 'محمد')).toBe('مُحَمَّد')
+    expect(string.findAccentNeutralMatch('שָׁלוֹם עולם', 'שלום')).toBe('שָׁלוֹם')
   })
 
   it('should return undefined when there is no match', () => {

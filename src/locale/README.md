@@ -30,7 +30,7 @@ Table bellow is sorted ascending by language code. If case of add new translatio
 | Bashkir (Russia)                                               | ba-RU          | ba         | missing        |
 | Belarusian (Belarus)                                           | be-BY          | be         | missing        |
 | Bulgarian (Bulgaria)                                           | bg-BG          | bg         |                |
-| Bangla (Bangladesh)                                            | bn-BD          | ba         | missing        |
+| Bangla (Bangladesh)                                            | bn-BD          | bn         |                |
 | Bangla (India)                                                 | bn-IN          |            | missing        |
 | Tibetan (People's Republic of China)                           | bo-CN          | bo         | missing        |
 | Breton (France)                                                | br-FR          | br         | missing        |

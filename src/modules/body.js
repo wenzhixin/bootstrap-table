@@ -20,9 +20,9 @@ export default {
       const rowIndex = $tr.data('index')
       const item = this.data[rowIndex]
       const index = this.options.cardView ? $cardViewArr.index($cardViewTarget) : $td[0].cellIndex
-      const fields = this.getVisibleFields()
-      const field = fields[index - Utils.getDetailViewIndexOffset(this.options)]
-      const column = this.columns[this.fieldsColumnsIndex[field]]
+      const columnIndex = this.getVisibleFieldIndexes()[index - Utils.getDetailViewIndexOffset(this.options)]
+      const field = this.header.fields[columnIndex]
+      const column = this.columns[columnIndex]
       const value = Utils.getItemField(item, field, this.options.escape, column.escape)
 
       this.trigger(e.type === 'click' ? 'click-cell' : 'dbl-click-cell', field, value, item, $td)
@@ -43,7 +43,7 @@ export default {
       }
 
       if (e.type === 'click' && this.options.detailViewByClick) {
-        this.toggleDetailView(rowIndex, this.header.detailFormatters[this.fieldsColumnsIndex[field]])
+        this.toggleDetailView(rowIndex, this.header.detailFormatters[columnIndex])
       }
     }).off('mousedown').on('mousedown', e => {
       // https://github.com/jquery/jquery/issues/1741
@@ -82,7 +82,7 @@ export default {
       }
 
       const field = this.header.fields[i]
-      let fieldIndex = this.getVisibleFields().indexOf(field)
+      let fieldIndex = this.getVisibleFieldIndexes().indexOf(i)
 
       if (fieldIndex === -1) {
         return

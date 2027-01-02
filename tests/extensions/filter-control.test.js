@@ -524,6 +524,51 @@ describe('filter-control issue #8246', () => {
   })
 })
 
+describe('filter-control focus', () => {
+  it('restores a replaced filter without taking focus back from global search (#7743)', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const data = [{ name: 'alpha' }, { name: 'alpine' }, { name: 'beta' }]
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        search: true,
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [{ field: 'name', filterControl: 'input' }],
+        data
+      })
+      vi.runAllTimers()
+
+      const $filter = $table.find('thead input')
+      const $search = $table.closest('.bootstrap-table').find('.search input')
+
+      $filter.trigger('focus').val('al').trigger('keyup')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual(data.slice(0, 2))
+      expect(document.activeElement).toBe($filter[0])
+
+      $table.bootstrapTable('load', data)
+      vi.runAllTimers()
+      const $replacement = $table.find('thead input')
+
+      expect($replacement[0]).not.toBe($filter[0])
+      expect(document.activeElement).toBe($replacement[0])
+
+      $search.trigger('focus').val('ha').trigger('keyup')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      expect($replacement.val()).toBe('al')
+      expect(document.activeElement).toBe($search[0])
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+})
+
 describe('filter-control select options', () => {
   beforeEach(() => {
     // happy-dom has no Option constructor
@@ -641,6 +686,110 @@ describe('filter-control empty array and object values', () => {
       await vi.waitFor(() => {
         expect($table.bootstrapTable('getData')).toEqual([data[0]])
       })
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+})
+
+describe('filter-control custom search with null/undefined values (#7266)', () => {
+  beforeEach(() => {
+    if (typeof globalThis.Option !== 'function') {
+      vi.stubGlobal('Option', function (text, value, _default, selected) {
+        const option = document.createElement('option')
+
+        option.textContent = text
+        option.value = value
+        option.selected = !!selected
+        return option
+      })
+    }
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('invokes filterCustomSearch for null and undefined values on select filters', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const seen = []
+    const customFilter = vi.fn((search, value) => {
+      seen.push(value)
+      if (search === 'empty') {
+        return value === null || value === undefined
+      }
+      return value === search
+    })
+    const data = [
+      { id: 1, price: '$1' },
+      { id: 2, price: null },
+      { id: 3, price: undefined }
+    ]
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [
+          { field: 'id', title: 'ID' },
+          {
+            field: 'price',
+            title: 'Price',
+            filterControl: 'select',
+            filterData: 'json:{"empty":"Empty","$1":"$1"}',
+            filterCustomSearch: customFilter
+          }
+        ],
+        data
+      })
+
+      $table.closest('.bootstrap-table').find('thead select').val('empty').trigger('change')
+
+      await vi.waitFor(() => {
+        expect($table.bootstrapTable('getData')).toEqual([data[1], data[2]])
+      })
+      expect(seen).toContain(null)
+      expect(seen).toContain(undefined)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+    }
+  })
+
+  it('excludes null and undefined values when filterCustomSearch returns null', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const customFilter = vi.fn(() => null)
+    const data = [
+      { id: 1, name: 'alpha' },
+      { id: 2, name: null },
+      { id: 3, name: undefined }
+    ]
+
+    try {
+      $table.bootstrapTable({
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [
+          { field: 'id', title: 'ID' },
+          {
+            field: 'name',
+            title: 'Name',
+            filterControl: 'input',
+            filterCustomSearch: customFilter
+          }
+        ],
+        data
+      })
+
+      $table.closest('.bootstrap-table').find('thead input').val('alpha').trigger('keyup', { keyCode: 13 })
+
+      await vi.waitFor(() => {
+        expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      })
+      expect(customFilter).toHaveBeenCalledTimes(3)
     } finally {
       $table.bootstrapTable('destroy')
       $table.remove()

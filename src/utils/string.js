@@ -85,6 +85,15 @@ const ACCENT_MAP = {
 const ACCENT_PATTERN = new RegExp(`[${Object.keys(ACCENT_MAP).join('')}]`, 'g')
 
 /**
+ * Marks that people leave out when they type: combining diacritics, Hebrew
+ * points, and Arabic vowel marks and hamza (`أ` is `ا` and a hamza in NFD).
+ * Marks that make another letter, as in Hindi, Thai or Japanese, are not here.
+ *
+ * @constant {RegExp}
+ */
+const MARKS_PATTERN = /[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u064b-\u065f\u0670]/g
+
+/**
  * Simple string formatter that replaces %s placeholders with provided arguments.
  * Only supports %s placeholder. Returns empty string if any argument is undefined.
  *
@@ -195,7 +204,7 @@ export function removeHTML (text) {
 function foldAccent (value) {
   return value
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(MARKS_PATTERN, '')
     .replace(ACCENT_PATTERN, char => ACCENT_MAP[char])
     .toLowerCase()
 }
