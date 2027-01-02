@@ -232,6 +232,21 @@ describe('multiple-sort after data changes (#7219, #5753)', () => {
     expect(ids($table)).toBe('3,1,2')
   })
 
+  it.each([
+    ['asc', '2,3,1'],
+    ['desc', '1,3,2']
+  ])('compares the results of a sorter as numbers (%s)', async (sortOrder, expected) => {
+    const { $ } = await loadMultipleSort()
+    const ranks = { low: 1, medium: 2, high: 10 }
+    const $table = createTable($, 'ms-test', {
+      sortPriority: [{ sortName: 'a', sortOrder }],
+      columns: [{ field: 'id' }, { field: 'a', sorter: value => ranks[value] }],
+      data: [{ id: 1, a: 'high' }, { id: 2, a: 'low' }, { id: 3, a: 'medium' }]
+    })
+
+    expect(ids($table)).toBe(expected)
+  })
+
   it('leaves grouped rows alone', async () => {
     const { $ } = await loadMultipleSort()
 

@@ -705,7 +705,7 @@ BootstrapTable.prototype.sortByPriority = function () {
       const value2 = $.fn.bootstrapTable.utils.calculateObjectValue(that.header, sorterName, [bb, aa, b, a])
 
       if (value1 !== undefined && value2 !== undefined) {
-        const result = cmp(`${order * value1}`, `${order * value2}`)
+        const result = cmp(order * value1, order * value2)
 
         if (result !== 0) {
           return result
