@@ -355,4 +355,53 @@ describe('fixed-columns hover styles (issue #6593)', () => {
 
     expect(getComputedStyle(legacyFixedRow).backgroundColor).toBe('rgba(0, 0, 0, 0.075)')
   })
+
+  it('applies --bs-table-hover-color to synced cells over Bootstrap 5.0-5.2 striped cell color and stays a no-op when undefined', async () => {
+    const { $ } = await loadFixedColumnsPrototype()
+
+    injectStyles(`
+      .table {
+        --bs-table-color: rgb(33, 37, 41);
+        --bs-table-bg: #fff;
+        --bs-table-striped-color: rgb(10, 20, 30);
+        --bs-table-hover-color: rgb(180, 0, 0);
+        --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+      }
+      .table-striped > tbody > tr:nth-of-type(odd) > * {
+        color: var(--bs-table-striped-color);
+      }
+    `)
+
+    const stripedTable = createFixedColumnsTable($, { classes: 'table table-hover table-striped' })
+
+    stripedTable.trigger('post-header')
+    stripedTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const leftCell0 = stripedTable.$fixedBody.find('tbody tr[data-index="0"] td')[0]
+    const rightCell0 = stripedTable.$fixedBodyRight.find('tbody tr[data-index="0"] td')[0]
+
+    expect(getComputedStyle(leftCell0).color).toBe('rgb(180, 0, 0)')
+    expect(getComputedStyle(rightCell0).color).toBe('rgb(180, 0, 0)')
+
+    stripedTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseleave')
+    expect(getComputedStyle(leftCell0).color).toBe('rgb(10, 20, 30)')
+
+    // When --bs-table-hover-color is undefined (Bootstrap 3/4), cell color remains inherited
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+    injectStyles(`
+      .table {
+        color: rgb(33, 37, 41);
+      }
+    `)
+
+    const legacyTable = createFixedColumnsTable($)
+
+    legacyTable.trigger('post-header')
+    legacyTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const legacyCell0 = legacyTable.$fixedBody.find('tbody tr[data-index="0"] td')[0]
+
+    expect(getComputedStyle(legacyCell0).color).toBe('rgb(33, 37, 41)')
+  })
 })

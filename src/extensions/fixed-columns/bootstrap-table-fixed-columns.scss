@@ -65,6 +65,8 @@
       --bs-table-color-state: var(--bs-table-hover-color);
       --bs-table-bg-state: var(--bt-table-hover-bg, var(--bs-table-hover-bg));
       --bs-table-accent-bg: var(--bt-table-hover-bg, var(--bs-table-hover-bg));
+
+      color: var(--bs-table-hover-color);
     }
   }
 }
