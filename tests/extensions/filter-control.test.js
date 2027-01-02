@@ -665,6 +665,19 @@ describe('filter-control select options', () => {
     }
   })
 
+  it('does not swap a removed control without a field for another one', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const { getCurrentControl } = await import('../../src/extensions/filter-control/utils.js')
+    const $container = $('<div id="filters"><input type="search" class="form-control"></div>').appendTo(document.body)
+    const removed = $('<input type="search" class="form-control">').get(0)
+
+    try {
+      expect(getCurrentControl({ options: { filterControlContainer: '#filters' } }, removed)).toBe(removed)
+    } finally {
+      $container.remove()
+    }
+  })
+
   it('adds one option per array entry and not the joined original value', async () => {
     const { $ } = await loadFilterControlPrototype()
 
