@@ -1,3 +1,5 @@
+import path from 'node:path'
+import { compile } from 'sass'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 async function loadFixedColumnsPrototype () {
@@ -241,5 +243,165 @@ describe('fixed-columns footer (issue #4264)', () => {
 
     expect(table.$fixedColumns.find('> .fixed-table-footer').length).toBe(0)
     expect(table.$fixedColumnsRight.find('> .fixed-table-footer').length).toBe(0)
+  })
+})
+
+describe('fixed-columns hover styles (issue #6593)', () => {
+  const fixedColumnsScssPath = path.resolve(
+    'src/extensions/fixed-columns/bootstrap-table-fixed-columns.scss'
+  )
+  const fixedColumnsCss = compile(fixedColumnsScssPath).css
+
+  function injectStyles (extraCss = '') {
+    const style = document.createElement('style')
+
+    style.textContent = `${extraCss}\n${fixedColumnsCss}`
+    document.head.appendChild(style)
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+  })
+
+  it('applies Bootstrap 5 hover custom properties to synced fixed and main row cells', async () => {
+    const { $ } = await loadFixedColumnsPrototype()
+
+    injectStyles(`
+      .table {
+        --bs-table-bg: #fff;
+        --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+        --bs-table-hover-color: rgb(180, 0, 0);
+      }
+    `)
+
+    const table = createFixedColumnsTable($)
+
+    table.trigger('post-header')
+
+    // Hover main table row 0 -> left and right fixed panes receive Bootstrap 5 hover vars
+    table.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const leftRow0 = table.$fixedBody.find('tbody tr[data-index="0"]')[0]
+    const leftCell0 = leftRow0.querySelector('td')
+    const leftCell1 = table.$fixedBody.find('tbody tr[data-index="1"] td')[0]
+    const rightCell0 = table.$fixedBodyRight.find('tbody tr[data-index="0"] td')[0]
+
+    expect(getComputedStyle(leftCell0).getPropertyValue('--bs-table-bg-state').trim())
+      .toBe('rgba(0, 0, 0, 0.075)')
+    expect(getComputedStyle(leftCell0).getPropertyValue('--bs-table-accent-bg').trim())
+      .toBe('rgba(0, 0, 0, 0.075)')
+    expect(getComputedStyle(leftCell0).getPropertyValue('--bs-table-color-state').trim())
+      .toBe('rgb(180, 0, 0)')
+    expect(getComputedStyle(rightCell0).getPropertyValue('--bs-table-bg-state').trim())
+      .toBe('rgba(0, 0, 0, 0.075)')
+    expect(getComputedStyle(leftRow0).backgroundColor).toBe('#fff')
+    expect(getComputedStyle(leftRow0).color).toBe('rgb(180, 0, 0)')
+    // Unhovered row stays untouched
+    expect(getComputedStyle(leftCell1).getPropertyValue('--bs-table-bg-state').trim()).toBe('')
+
+    table.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseleave')
+    expect(getComputedStyle(leftCell0).getPropertyValue('--bs-table-bg-state').trim()).toBe('')
+
+    // Hover left fixed row 1 -> main table row 1 and right fixed row 1 receive hover vars
+    table.$fixedBody.find('tbody tr[data-index="1"]').trigger('mouseenter')
+
+    const mainCell1 = table.$tableBody.find('tbody tr[data-index="1"] td')[0]
+    const rightCell1 = table.$fixedBodyRight.find('tbody tr[data-index="1"] td')[0]
+
+    expect(getComputedStyle(mainCell1).getPropertyValue('--bs-table-bg-state').trim())
+      .toBe('rgba(0, 0, 0, 0.075)')
+    expect(getComputedStyle(rightCell1).getPropertyValue('--bs-table-accent-bg').trim())
+      .toBe('rgba(0, 0, 0, 0.075)')
+  })
+
+  it('honors --bt-table-hover-bg override in Bootstrap 5 and keeps row background fallback without --bs-table-bg', async () => {
+    const { $ } = await loadFixedColumnsPrototype()
+
+    injectStyles(`
+      .table.bs5-override {
+        --bs-table-bg: transparent;
+        --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+        --bt-table-hover-bg: rgba(255, 165, 0, 0.3);
+      }
+    `)
+
+    const bs5Table = createFixedColumnsTable($, { classes: 'table table-hover bs5-override' })
+
+    bs5Table.trigger('post-header')
+    bs5Table.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const bs5FixedRow = bs5Table.$fixedBody.find('tbody tr[data-index="0"]')[0]
+    const bs5FixedCell = bs5FixedRow.querySelector('td')
+
+    expect(getComputedStyle(bs5FixedCell).getPropertyValue('--bs-table-bg-state').trim())
+      .toBe('rgba(255, 165, 0, 0.3)')
+    expect(getComputedStyle(bs5FixedCell).getPropertyValue('--bs-table-accent-bg').trim())
+      .toBe('rgba(255, 165, 0, 0.3)')
+    expect(getComputedStyle(bs5FixedRow).backgroundColor).toBe('transparent')
+
+    // Without Bootstrap 5 --bs-table-bg (e.g. Bootstrap 4 / 3), row background falls back
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+    injectStyles('')
+
+    const legacyTable = createFixedColumnsTable($)
+
+    legacyTable.trigger('post-header')
+    legacyTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const legacyFixedRow = legacyTable.$fixedBody.find('tbody tr[data-index="0"]')[0]
+
+    expect(getComputedStyle(legacyFixedRow).backgroundColor).toBe('rgba(0, 0, 0, 0.075)')
+  })
+
+  it('applies --bs-table-hover-color to synced cells over Bootstrap 5.0-5.2 striped cell color and stays a no-op when undefined', async () => {
+    const { $ } = await loadFixedColumnsPrototype()
+
+    injectStyles(`
+      .table {
+        --bs-table-color: rgb(33, 37, 41);
+        --bs-table-bg: #fff;
+        --bs-table-striped-color: rgb(10, 20, 30);
+        --bs-table-hover-color: rgb(180, 0, 0);
+        --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+      }
+      .table-striped > tbody > tr:nth-of-type(odd) > * {
+        color: var(--bs-table-striped-color);
+      }
+    `)
+
+    const stripedTable = createFixedColumnsTable($, { classes: 'table table-hover table-striped' })
+
+    stripedTable.trigger('post-header')
+    stripedTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const leftCell0 = stripedTable.$fixedBody.find('tbody tr[data-index="0"] td')[0]
+    const rightCell0 = stripedTable.$fixedBodyRight.find('tbody tr[data-index="0"] td')[0]
+
+    expect(getComputedStyle(leftCell0).color).toBe('rgb(180, 0, 0)')
+    expect(getComputedStyle(rightCell0).color).toBe('rgb(180, 0, 0)')
+
+    stripedTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseleave')
+    expect(getComputedStyle(leftCell0).color).toBe('rgb(10, 20, 30)')
+
+    // When --bs-table-hover-color is undefined (Bootstrap 3/4), cell color remains inherited
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+    injectStyles(`
+      .table {
+        color: rgb(33, 37, 41);
+      }
+    `)
+
+    const legacyTable = createFixedColumnsTable($)
+
+    legacyTable.trigger('post-header')
+    legacyTable.$tableBody.find('tbody tr[data-index="0"]').trigger('mouseenter')
+
+    const legacyCell0 = legacyTable.$fixedBody.find('tbody tr[data-index="0"] td')[0]
+
+    expect(getComputedStyle(legacyCell0).color).toBe('rgb(33, 37, 41)')
   })
 })
