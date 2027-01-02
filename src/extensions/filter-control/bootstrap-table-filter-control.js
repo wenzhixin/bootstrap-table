@@ -192,8 +192,10 @@ $.BootstrapTable = class extends $.BootstrapTable {
       return
     }
 
+    const isRebuild = this._initialized
+
     this._initialized = false
-    UtilsFilterControl.createControls(this, UtilsFilterControl.getControlContainer(this))
+    UtilsFilterControl.createControls(this, UtilsFilterControl.getControlContainer(this), isRebuild)
     this._initialized = true
   }
 

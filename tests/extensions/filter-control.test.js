@@ -838,4 +838,60 @@ describe('filter-control with height', () => {
       $table.remove()
     }
   })
+
+  it('keeps an active select filter after the header is rebuilt', async () => {
+    const { $ } = await loadFilterControlPrototype()
+
+    if (typeof globalThis.Option !== 'function') {
+      vi.stubGlobal('Option', function (text, value, _default, selected) {
+        const option = document.createElement('option')
+
+        option.textContent = text
+        option.value = value
+        option.selected = !!selected
+        return option
+      })
+    }
+
+    document.body.innerHTML = '<table id="fc-height-select"></table>'
+    const $table = $('#fc-height-select')
+    const data = [{ a: 'x', b: 'y' }, { a: 'z', b: 'w' }]
+
+    try {
+      $table.bootstrapTable({
+        height: 300,
+        filterControl: true,
+        searchTimeOut: 0,
+        columns: [
+          { field: 'a', title: 'A', filterControl: 'input' },
+          { field: 'b', title: 'B', filterControl: 'select' }
+        ],
+        data
+      })
+
+      const bootstrapTable = $table.data('bootstrap.table')
+      const $fixedSelect = () => $table.closest('.bootstrap-table').find('.fixed-table-header select')
+
+      await vi.waitFor(() => {
+        expect($fixedSelect().find('option[value="y"]').length).toBe(1)
+      })
+
+      $fixedSelect().val('y').trigger('change')
+      await vi.waitFor(() => {
+        expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      })
+
+      bootstrapTable.initHeader()
+      bootstrapTable.resetView()
+
+      await new Promise(resolve => setTimeout(resolve, 50))
+      expect(bootstrapTable.filterColumnsPartial).toEqual({ b: 'y' })
+      expect($table.bootstrapTable('getData')).toEqual([data[0]])
+      expect($fixedSelect().val()).toBe('y')
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.unstubAllGlobals()
+    }
+  })
 })

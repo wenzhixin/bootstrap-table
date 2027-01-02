@@ -376,7 +376,7 @@ export function getFilterDataMethod (objFilterDataMethod, searchTerm) {
   return null
 }
 
-export function createControls (that, header) {
+export function createControls (that, header, isRebuild = false) {
   let addedFilterControl = false
   let html
 
@@ -575,7 +575,7 @@ export function createControls (that, header) {
       })
     }
 
-    if (that.options.sidePagination !== 'server') {
+    if (that.options.sidePagination !== 'server' && !isRebuild) {
       that.triggerSearch(true)
     }
 
