@@ -60,6 +60,117 @@ describe('pending column filters on server reload (#7111)', () => {
       vi.useRealTimers()
     }
   })
+
+  it('cancels a detached control timer when typing continues in the replacement control for the same field', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const requests = []
+    const onColumnSearch = vi.fn()
+    const $table = $('<table></table>').appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        sidePagination: 'server',
+        filterControl: true,
+        searchTimeOut: 100,
+        columns: ['name', 'city'].map(field => ({ field, title: field, filterControl: 'input' })),
+        onColumnSearch,
+        ajax (request) {
+          requests.push(JSON.parse(request.data.filter || '{}'))
+          request.success({ total: 0, rows: [] })
+        }
+      })
+      vi.advanceTimersByTime(100)
+      const initialRequests = requests.length
+
+      const $oldInputs = $table.find('thead input')
+
+      $oldInputs.eq(0).val('Ann').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      $oldInputs.eq(1).val('L').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      expect(requests.slice(initialRequests)).toEqual([{ name: 'Ann' }])
+      expect($oldInputs[1].isConnected).toBe(false)
+
+      vi.advanceTimersByTime(20)
+      const $newCity = $table.find('thead th[data-field="city"] input')
+
+      expect($newCity[0]).not.toBe($oldInputs[1])
+      $newCity.val('LA').trigger('keyup')
+
+      // Stale timer from detached city input would have fired at +30ms (t=150ms).
+      vi.advanceTimersByTime(40)
+      expect(requests.slice(initialRequests)).toEqual([{ name: 'Ann' }])
+      expect(onColumnSearch).not.toHaveBeenCalledWith('city', 'L', expect.anything())
+
+      vi.advanceTimersByTime(60)
+      expect(requests.slice(initialRequests)).toEqual([
+        { name: 'Ann' },
+        { name: 'Ann', city: 'LA' }
+      ])
+      expect(onColumnSearch).toHaveBeenCalledTimes(2)
+      expect(onColumnSearch).toHaveBeenLastCalledWith('city', 'LA', $table.data('bootstrap.table'))
+      expect($table.data('bootstrap.table')._filterControlTimeoutIds.size).toBe(0)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
+  it('debounces numeric field 0 across control replacement without leaking timer keys', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const requests = []
+    const onColumnSearch = vi.fn()
+    const $table = $('<table></table>').appendTo(document.body)
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        sidePagination: 'server',
+        filterControl: true,
+        searchTimeOut: 100,
+        columns: [
+          { field: 'name', title: 'name', filterControl: 'input' },
+          { field: 0, title: 'zero', filterControl: 'input' }
+        ],
+        onColumnSearch,
+        ajax (request) {
+          requests.push(JSON.parse(request.data.filter || '{}'))
+          request.success({ total: 0, rows: [] })
+        }
+      })
+      vi.advanceTimersByTime(100)
+      const initialRequests = requests.length
+
+      const $oldInputs = $table.find('thead input')
+
+      $oldInputs.eq(0).val('Ann').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      $oldInputs.eq(1).val('1').trigger('keyup')
+      vi.advanceTimersByTime(50)
+      expect($oldInputs[1].isConnected).toBe(false)
+
+      vi.advanceTimersByTime(20)
+      const $newZero = $table.find('thead th[data-field="0"] input')
+
+      $newZero.val('12').trigger('keyup')
+      vi.advanceTimersByTime(40)
+      expect(requests.slice(initialRequests)).toEqual([{ name: 'Ann' }])
+
+      vi.advanceTimersByTime(60)
+      expect(requests.slice(initialRequests)).toEqual([
+        { name: 'Ann' },
+        { name: 'Ann', 0: '12' }
+      ])
+      expect(onColumnSearch).toHaveBeenLastCalledWith(0, '12', $table.data('bootstrap.table'))
+      expect($table.data('bootstrap.table')._filterControlTimeoutIds.size).toBe(0)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
 })
 
 describe('filter-control issue #8246', () => {

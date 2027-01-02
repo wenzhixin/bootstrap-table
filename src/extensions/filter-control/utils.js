@@ -473,11 +473,14 @@ export function createControls (that, header) {
     const scheduleSearch = (currentTarget, keyCode, isInitial) => {
       // A server response can replace the controls before this timer fires (#7111).
       const field = $(currentTarget).closest('[data-field]').data('field')
+      const timeoutIds = that._filterControlTimeoutIds || (that._filterControlTimeoutIds = new Map())
+      const timerKey = field !== undefined ? field : currentTarget
 
-      clearTimeout(currentTarget.timeoutId || 0)
-      currentTarget.timeoutId = setTimeout(() => {
+      clearTimeout(timeoutIds.get(timerKey) || 0)
+      timeoutIds.set(timerKey, setTimeout(() => {
+        timeoutIds.delete(timerKey)
         that.onColumnSearch({ currentTarget, field, keyCode, isInitial })
-      }, that.options.searchTimeOut)
+      }, that.options.searchTimeOut))
     }
 
     header.off('keyup', 'input').on('keyup', 'input', ({ currentTarget, keyCode }, obj) => {
