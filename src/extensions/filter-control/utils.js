@@ -33,6 +33,29 @@ export function getSearchControls (that) {
   return getControlContainer(that).find(searchControls)
 }
 
+/**
+ * With a height, the header on the page is a copy, and every render makes a new one.
+ * So the control that started a delayed search may be gone by now: return the one in its place.
+ */
+export function getCurrentControl (that, control) {
+  const $controls = getSearchControls(that)
+
+  if ($controls.is(control)) {
+    return control
+  }
+
+  const getField = element => $(element).closest('[data-field]').data('field')
+  const field = getField(control)
+
+  if (field === undefined) {
+    return control
+  }
+
+  const $current = $controls.filter((_, element) => getField(element) === field)
+
+  return $current.length > 0 ? $current.get(0) : control
+}
+
 export function hideUnusedSelectOptions (selectControl, uniqueValues) {
   const options = getOptionsFromSelectControl(selectControl)
 

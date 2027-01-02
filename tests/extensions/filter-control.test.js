@@ -625,6 +625,59 @@ describe('filter-control select options', () => {
     }
   })
 
+  it.each([undefined, 300])('keeps the rows filtered when the data is loaded again or a column is hidden, height=%s', async height => {
+    const { $ } = await loadFilterControlPrototype()
+    const $table = $('<table>').appendTo(document.body)
+    const data = [{ id: 1, code: 'A' }, { id: 2, code: 'B' }, { id: 3, code: 'A' }]
+
+    vi.useFakeTimers()
+    try {
+      $table.bootstrapTable({
+        height,
+        filterControl: true,
+        searchTimeOut: 50,
+        columns: [{ field: 'id' }, { field: 'code', filterControl: 'select' }],
+        data
+      })
+      vi.runAllTimers()
+
+      // With a height, the header on the page is the copy in .fixed-table-header
+      const getSelect = () => $table.closest('.bootstrap-table').find(height ? '.fixed-table-header select' : 'thead select')
+
+      getSelect().val('A').trigger('change')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual([data[0], data[2]])
+
+      for (const change of [['load', data], ['hideColumn', 'id']]) {
+        $table.bootstrapTable(...change)
+        vi.runAllTimers()
+        expect(getSelect().val()).toBe('A')
+        expect($table.bootstrapTable('getData')).toEqual([data[0], data[2]])
+      }
+
+      getSelect().val('').trigger('change')
+      vi.runAllTimers()
+      expect($table.bootstrapTable('getData')).toEqual(data)
+    } finally {
+      $table.bootstrapTable('destroy')
+      $table.remove()
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not swap a removed control without a field for another one', async () => {
+    const { $ } = await loadFilterControlPrototype()
+    const { getCurrentControl } = await import('../../src/extensions/filter-control/utils.js')
+    const $container = $('<div id="filters"><input type="search" class="form-control"></div>').appendTo(document.body)
+    const removed = $('<input type="search" class="form-control">').get(0)
+
+    try {
+      expect(getCurrentControl({ options: { filterControlContainer: '#filters' } }, removed)).toBe(removed)
+    } finally {
+      $container.remove()
+    }
+  })
+
   it('adds one option per array entry and not the joined original value', async () => {
     const { $ } = await loadFilterControlPrototype()
 
