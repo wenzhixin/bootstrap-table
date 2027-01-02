@@ -511,7 +511,9 @@ $.BootstrapTable = class extends $.BootstrapTable {
     }
 
     // If searchOnEnterKey is set to true, then we need to iterate over all controls and grab their values.
-    const controls = this.options.searchOnEnterKey ? UtilsFilterControl.getSearchControls(this).toArray() : [currentTarget]
+    const controls = this.options.searchOnEnterKey ?
+      UtilsFilterControl.getSearchControls(this).toArray() :
+      [UtilsFilterControl.getCurrentControl(this, currentTarget)]
 
     controls.forEach(element => {
       const $element = $(element)
