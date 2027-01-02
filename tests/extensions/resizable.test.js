@@ -33,4 +33,31 @@ describe('resizable events', () => {
     expect.soft(onPageChange).toHaveBeenCalledTimes(2)
     expect(onColumnSwitch).toHaveBeenCalledTimes(1)
   })
+
+  it('reinitializes the plugin once per event after repeated body rebuilds', async () => {
+    const { default: $ } = await import('jquery')
+
+    globalThis.$ = globalThis.jQuery = $
+    await import('../../src/bootstrap-table.js')
+    await import('../../src/extensions/resizable/bootstrap-table-resizable.js')
+
+    const $table = $('<table></table>').appendTo(document.body)
+
+    $table.bootstrapTable({ resizable: true, columns: [{ field: 'id' }] })
+
+    const table = $table.data('bootstrap.table')
+    const resize = vi.fn()
+
+    // happy-dom does not calculate visibility. Stub only this instance.
+    vi.spyOn(table.$el, 'is').mockImplementation(selector => selector === ':visible')
+    table.$el.resizableColumns = resize
+    table.initBody()
+    table.initBody()
+
+    for (const event of ['page-change.bs.table', 'column-switch.bs.table']) {
+      resize.mockClear()
+      $table.trigger(event)
+      expect(resize).toHaveBeenCalledTimes(1)
+    }
+  })
 })
